@@ -39,6 +39,16 @@
     fb.textContent = show ? '閉じる' : fb.dataset.label;
   });
 
+  const sl = [...doc.querySelectorAll('.kv-slides img')], dots = [...doc.querySelectorAll('.kv-dots i')];
+  if (sl.length > 1 && !reduce) {
+    let k = 0;
+    setInterval(() => {
+      sl[k].classList.remove('on'); dots[k]?.classList.remove('on');
+      k = (k + 1) % sl.length; sl[k].loading = 'eager';
+      sl[k].classList.add('on'); dots[k]?.classList.add('on');
+    }, 6000);
+  }
+
   /* ---------- reveal ---------- */
   const rv = doc.querySelectorAll('.rv');
   if ('IntersectionObserver' in window && !reduce) {

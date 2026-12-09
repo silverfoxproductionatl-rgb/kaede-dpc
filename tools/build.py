@@ -331,7 +331,7 @@ def page():
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho+B1:wght@500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/fac-4.webp"><link rel="preload" as="image" href="img/reception.webp">
+<link rel="preload" as="image" href="img/fac-3.webp">
 <link rel="stylesheet" href="assets/style.css?v={V}">
 <script type="application/ld+json">{JSONLD}</script>
 </head>
@@ -352,23 +352,24 @@ def page():
 
 <main id="main">
 <section class="hero">
- <div class="wrap">
-  <div>
+ <div class="kv">
+  <div class="kv-slides">
+   <img class="on" src="img/fac-3.webp" alt="完全個室の診療室" fetchpriority="high">
+   <img src="img/reception.webp" alt="明るい受付・待合" loading="lazy">
+   <img src="img/room-a.webp" alt="診療室" loading="lazy">
+   <img src="img/fac-4.webp" alt="診療の様子" loading="lazy" style="object-position:30% 30%">
+  </div>
+  <div class="kv-in wrap">
    <p class="eyebrow">Shinjuku Kaede Dental &amp; Plastic Surgery</p>
    <h1><span class="ln">歯科治療で患者様の人生を</span><br><span class="ln">彩り豊かに変えたい</span><small>新宿西口駅 徒歩3分｜歯科・形成外科</small></h1>
    <div class="hero-cta">
     <a class="btn btn-gold" href="{WEB}" target="_blank" rel="noopener">{I['cal']}WEBで予約する</a>
-    <a class="btn btn-line" href="tel:{TEL.replace('-','')}">{I['tel']}電話 {TEL}</a>
+    <a class="btn btn-glass" href="tel:{TEL.replace('-','')}">{I['tel']}電話 {TEL}</a>
    </div>
-   <div class="today" id="today" aria-live="polite"></div>
   </div>
-  <div class="mosaic" aria-hidden="false">
-   <figure class="m1"><img src="img/fac-4.webp" alt="完全個室の診療室で診療する様子" fetchpriority="high"></figure>
-   <figure class="m2"><img src="img/reception.webp" alt="明るい受付・待合"></figure>
-   <figure class="m3"><img src="img/feature-plastic.webp" alt="形成外科のレーザー治療"></figure>
-   <figure class="m4"><img src="img/feature-specialists.webp" alt="ドクターとスタッフ"></figure>
-  </div>
+  <div class="kv-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
  </div>
+ <div class="wrap"><div class="today" id="today" aria-live="polite"></div></div>
  <div class="wrap facts">
   <div class="fact"><span class="ic">{I['clock']}</span><div><h3>歯科</h3><p>月木金土 9:30–19:00／火水 10:00–20:30<br>日・祝休診</p></div></div>
   <div class="fact rose"><span class="ic">{I['leaf']}</span><div><h3>形成外科（保険対応）</h3><p>木・土 9:30–19:00<br>同日に歯科と両方の受診も可能</p></div></div>
