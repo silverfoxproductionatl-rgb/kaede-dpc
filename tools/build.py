@@ -111,7 +111,7 @@ PICK = [
 def pick_cards():
     out = []
     for cid, t, en, sm, price, cls, det in PICK:
-        out.append(card("pick", cid, t, en, sm, cls=f"r-pick {cls}", detail=det + RESERVE, price=price))
+        out.append(card("pick", cid, t, en, sm, cls=f"r-pick {cls}", detail=det + RESERVE, price=price or "", more=""))
     return "".join(out)
 
 # ---------------------------------------------------------------- features
@@ -368,7 +368,7 @@ def page():
 <section class="sec" id="pickup">
  <div class="wrap">
   <div class="sec-hd rv"><div><p class="eyebrow">Pick up</p><h2>お悩みから選ぶ</h2><p class="desc">よくご相談いただく内容を、わかりやすいメニューにまとめました。カードを押すと詳しい内容が開きます。</p></div></div>
-  <div class="grid g4 rv" data-size data-mw="680px" data-mh="min(660px,100%)">{pick_cards()}</div>
+  <div class="plist rv" data-size data-mw="680px" data-mh="min(660px,100%)">{pick_cards()}</div>
  </div>
 </section>
 
