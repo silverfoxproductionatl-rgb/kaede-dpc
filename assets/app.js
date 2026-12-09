@@ -31,6 +31,14 @@
       `<span style="color:var(--ink-3)">※昼休み13:30–15:00・祝日休診</span>`;
   }
 
+  const fb = doc.querySelector('.faq-btn');
+  fb && fb.addEventListener('click', () => {
+    if (!fb.dataset.label) fb.dataset.label = fb.textContent;
+    const more = doc.querySelector('.faq-more'); const show = more.hidden;
+    more.hidden = !show; fb.setAttribute('aria-expanded', show);
+    fb.textContent = show ? '閉じる' : fb.dataset.label;
+  });
+
   /* ---------- reveal ---------- */
   const rv = doc.querySelectorAll('.rv');
   if ('IntersectionObserver' in window && !reduce) {

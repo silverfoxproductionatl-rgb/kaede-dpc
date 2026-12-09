@@ -20,15 +20,17 @@ def ext(slug, label="詳しい解説ページへ"):
 RESERVE = (f'<div class="ctas"><a class="btn btn-gold" href="tel:{TEL.replace("-","")}">電話で予約 {TEL}</a>'
            f'<a class="btn btn-line" href="{WEB}" target="_blank" rel="noopener">WEB予約（外部サイト）</a></div>')
 
-def card(group, cid, title, en="", sm="", img=None, alt="", cls="", detail="", extra="", more="詳しく見る", price=""):
+def card(group, cid, title, en="", sm="", img=None, alt="", cls="", detail="", extra="", more="詳しく見る", price="", thumb=None):
     a = f' data-card data-group="{group}" id="c-{cid}" data-title="{e(title)}" data-en="{e(en)}"'
     if img: a += f' data-img="img/{img}" data-alt="{e(alt or title)}"'
     ph = f'<div class="ph"><img src="img/{img}" alt="{e(alt or title)}" loading="lazy" decoding="async"></div>' if img else ""
+    if thumb: ph = f'<div class="ph"><img src="img/{thumb}" alt="" loading="lazy" decoding="async"></div>'
     p = f'<div class="price">{price}</div>' if price else ""
     m = f'<span class="more">{more}</span>' if more and not price else ""
     s = f'<p class="sm">{sm}</p>' if sm else ""
     en_ = f'<span class="en">{e(en)}</span>' if en else ""
-    return (f'<article class="card {cls}"{a}>{ph}<div class="bd">{en_}<h3 class="ttl">{title}</h3>{s}{extra}{p}{m}</div>'
+    head = f'<div class="txt">{en_}<h3 class="ttl">{title}</h3></div>' if "r-pick" in cls else f'{en_}<h3 class="ttl">{title}</h3>'
+    return (f'<article class="card {cls}"{a}>{ph}<div class="bd">{head}{s}{extra}{p}{m}</div>'
             f'<div class="detail">{detail}</div></article>')
 
 # ---------------------------------------------------------------- pick up
@@ -108,10 +110,11 @@ PICK = [
 {ext("ruby-toning")}"""),
 ]
 
+THUMB = {"tone-up":"hours-plastic.webp","breath":"menu-airflow.webp","whitening":"menu-whitening.webp","jewelry":"menu-jewelry.webp","nerve":"menu-tooth.webp","keep-tooth":"fac-2.webp","full-mouth":"treatment-1.webp","sedation":"room-b.webp","wisdom":"fac-1.webp","musician":"menu-musician.webp","ruby":"feature-plastic.webp"}
 def pick_cards():
     out = []
     for cid, t, en, sm, price, cls, det in PICK:
-        out.append(card("pick", cid, t, en, sm, cls=f"r-pick {cls}", detail=det + RESERVE, price=price or "", more=""))
+        out.append(card("pick", cid, t, en, cls=f"r-pick {cls}", detail=det + RESERVE, price=price or "", more="", thumb=THUMB[cid]))
     return "".join(out)
 
 # ---------------------------------------------------------------- features
@@ -126,7 +129,7 @@ FEAT = [
   "<p>木・土には形成外科の診療も行っています。美容外科は敷居が高いように感じても、歯科と併設されていれば入りやすいのではないか、という院長の考えから実現しました。</p><p>同日に歯科・形成外科両方の受診も可能です。新宿区には珍しく保険診療も扱っている形成外科ですので、お気軽にご相談ください。</p>"),
 ]
 def feat_cards():
-    return "".join(card("feature", c, t, en, sm, img=img, cls="r-feature" + (" rose" if c == "plastic" else ""),
+    return "".join(card("feature", c, t, en, img=img, more="", cls="r-feature over" + (" rose" if c == "plastic" else ""),
                         detail=f"<h3>{t}</h3><p class='en'>{en}</p>{d}") for c, t, en, img, sm, d in FEAT)
 
 # ---------------------------------------------------------------- treatments
@@ -158,7 +161,7 @@ def cat_cards(data, group, rose=False):
         chips = "".join(f'<li><a href="{OLD}{s}/" target="_blank" rel="noopener">{n}</a></li>' for n, s in subs)
         det = (f'<p>気になる項目を選ぶと、各治療の詳しい解説ページ（現在の公式サイト）が開きます。</p>'
                f'<ul class="chips">{chips}</ul>' + RESERVE)
-        out.append(card(group, cid, t, en, extra=f'<span class="cnt">{len(subs)}項目</span>', cls="r-cat" + (" rose" if rose else ""), detail=det, more=""))
+        out.append(card(group, cid, t, cls="r-cat" + (" rose" if rose else ""), detail=det, more=""))
     return "".join(out)
 
 # ---------------------------------------------------------------- doctors
@@ -227,7 +230,7 @@ ROOMS = [("受付・待合スペース","明るく清潔感のある空間で、
  ("医科診療室","形成外科（木・土）、耳鼻科・内科（不定期）の診療スペース。完全個室で、洗面台と鍵付きロッカーもご用意しています。")]
 EQUIP = ["マイクロスコープ（歯科用顕微鏡）","エルビウム・ヤグレーザー（Adverl SH）","炭酸ガスレーザー（CO2レーザー）","Q-SWルビーレーザー（形成外科で使用）","iTero（口腔内スキャナー）","歯科用多目的超音波治療器","口腔外バキューム","乾燥・UV殺菌保管庫","高圧蒸気滅菌器（オートクレーブ）","小型滅菌器","歯科用ハンドピースメンテナンス装置","口腔内カメラ20K","X線診断装置（CT・パノラマ・セファロ）","ポータブル歯科用X線装置","インプランター Neo Plus2","超音波ボーンサージェリーシステム（VarioSurg® 3）"]
 def gal_cards():
-    return "".join(card("gallery", "g" + str(i), t, en, img=img, alt=t, cls="r-wide",
+    return "".join(card("gallery", "g" + str(i), t, img=img, alt=t, cls="r-wide over",
                         detail=f"<h3>{t}</h3><p class='en'>{en}</p><p>{d}</p>", more="")
                    for i, (img, t, en, d) in enumerate(GAL))
 
@@ -299,10 +302,14 @@ NAV = [("#menu","診療案内"),("#first","初めての方"),("#doctor","ドク�
 
 JSONLD = """{"@context":"https://schema.org","@type":"Dentist","name":"新宿かえで歯科・形成外科","alternateName":"Shinjuku Kaede Dental & Plasticsurgery Clinic","url":"https://kaede-dpc.com/","telephone":"+81-3-6908-6485","image":"https://silverfoxproductionatl-rgb.github.io/kaede-dpc/img/room-a.webp","address":{"@type":"PostalAddress","postalCode":"160-0023","addressRegion":"東京都","addressLocality":"新宿区","streetAddress":"西新宿7-10-19 西新宿ビル401号","addressCountry":"JP"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Thursday","Friday","Saturday"],"opens":"09:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday"],"opens":"10:00","closes":"20:30"}],"medicalSpecialty":["Dentistry","PlasticSurgery"]}"""
 
+STRIP_IMGS=["room-a.webp","fac-3.webp","corridor.webp","treatment-2.webp","fac-5.webp","director-desk.webp","reception.webp","fac-1.webp","room-b.webp","feature-sedation.webp"]
+STRIP="".join(f'<img src="img/{x}" alt="" loading="lazy">' for x in STRIP_IMGS)
 def page():
     nav = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV)
     spnav = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV) + f'<li><a href="tel:{TEL.replace("-","")}">電話で予約</a></li><li><a href="{WEB}" target="_blank" rel="noopener">WEB予約</a></li>'
-    faq = "".join(f'<details><summary>{q}</summary><div class="a"><p>{a}</p></div></details>' for q, a in FAQ)
+    one = lambda q, a: f'<details><summary>{q}</summary><div class="a"><p>{a}</p></div></details>'
+    faq = "".join(one(q, a) for q, a in FAQ[:6]) + '<div class="faq-more" hidden>' + "".join(one(q, a) for q, a in FAQ[6:]) + '</div>'
+    faqbtn = f'<p style="text-align:center;margin-top:18px"><button class="btn btn-line faq-btn" type="button" aria-expanded="false">すべての質問を見る（{len(FAQ)}件）</button></p>'
     rooms = "".join(f"<h4>{t}</h4><p>{d}</p>" for t, d in ROOMS)
     equip = "<ul>" + "".join(f"<li>{x}</li>" for x in EQUIP) + "</ul>"
     ftnav = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV) + f'<a href="{OLD}recruit/" target="_blank" rel="noopener">スタッフ募集</a><a href="{OLD}contact/" target="_blank" rel="noopener">お問い合わせ</a>'
@@ -324,7 +331,7 @@ def page():
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho+B1:wght@500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/fac-4.webp">
+<link rel="preload" as="image" href="img/fac-4.webp"><link rel="preload" as="image" href="img/reception.webp">
 <link rel="stylesheet" href="assets/style.css?v={V}">
 <script type="application/ld+json">{JSONLD}</script>
 </head>
@@ -348,15 +355,19 @@ def page():
  <div class="wrap">
   <div>
    <p class="eyebrow">Shinjuku Kaede Dental &amp; Plastic Surgery</p>
-   <h1>歯科治療で患者様の人生を<br>彩り豊かに変えたい<small>新宿西口駅 徒歩3分｜歯科・形成外科</small></h1>
-   <p class="hero-lead">お口に関する不安やご要望・お悩みをしっかりと伺い、わかりやすい説明を心がけています。些細な事でもお気軽にご相談ください。</p>
+   <h1><span class="ln">歯科治療で患者様の人生を</span><br><span class="ln">彩り豊かに変えたい</span><small>新宿西口駅 徒歩3分｜歯科・形成外科</small></h1>
    <div class="hero-cta">
     <a class="btn btn-gold" href="{WEB}" target="_blank" rel="noopener">{I['cal']}WEBで予約する</a>
     <a class="btn btn-line" href="tel:{TEL.replace('-','')}">{I['tel']}電話 {TEL}</a>
    </div>
    <div class="today" id="today" aria-live="polite"></div>
   </div>
-  <div class="hero-media"><img src="img/fac-4.webp" alt="完全個室の診療室で診療する様子" width="863" height="480" fetchpriority="high"></div>
+  <div class="mosaic" aria-hidden="false">
+   <figure class="m1"><img src="img/fac-4.webp" alt="完全個室の診療室で診療する様子" fetchpriority="high"></figure>
+   <figure class="m2"><img src="img/reception.webp" alt="明るい受付・待合"></figure>
+   <figure class="m3"><img src="img/feature-plastic.webp" alt="形成外科のレーザー治療"></figure>
+   <figure class="m4"><img src="img/feature-specialists.webp" alt="ドクターとスタッフ"></figure>
+  </div>
  </div>
  <div class="wrap facts">
   <div class="fact"><span class="ic">{I['clock']}</span><div><h3>歯科</h3><p>月木金土 9:30–19:00／火水 10:00–20:30<br>日・祝休診</p></div></div>
@@ -367,10 +378,12 @@ def page():
 
 <section class="sec" id="pickup">
  <div class="wrap">
-  <div class="sec-hd rv"><div><p class="eyebrow">Pick up</p><h2>お悩みから選ぶ</h2><p class="desc">よくご相談いただく内容を、わかりやすいメニューにまとめました。カードを押すと詳しい内容が開きます。</p></div></div>
+  <div class="sec-hd rv"><div><p class="eyebrow">Pick up</p><h2>お悩みから選ぶ</h2></div></div>
   <div class="plist rv" data-size data-mw="680px" data-mh="min(660px,100%)">{pick_cards()}</div>
  </div>
 </section>
+
+<div class="strip" aria-label="院内の写真"><div class="strip-track">{STRIP}{STRIP}</div></div>
 
 <section class="sec alt" id="feature">
  <div class="wrap">
@@ -381,68 +394,62 @@ def page():
 
 <section class="sec" id="menu">
  <div class="wrap">
-  <div class="sec-hd rv"><div><p class="eyebrow">Menu</p><h2>診療案内</h2><p class="desc">症状や治療名から探せます。各カードから、それぞれの詳しい解説ページへ進めます。</p></div><a class="btn btn-line" href="#price">料金表を見る</a></div>
-  <h3 class="sub-hd rv"><span class="tag">歯科</span>お口のことなら何でもご相談ください</h3>
+  <div class="sec-hd rv"><div><p class="eyebrow">Menu</p><h2>診療案内</h2></div><a class="btn btn-line" href="#price">料金表を見る</a></div>
+  <h3 class="sub-hd rv"><span class="tag">歯科</span></h3>
   <div class="grid g5 rv" data-size data-mw="620px" data-mh="min(520px,100%)">{cat_cards(DENTAL, "dental")}</div>
-  <h3 class="sub-hd rv" style="margin-top:36px"><span class="tag rose">形成外科</span>ケガの治療からレーザー治療まで（木・土）</h3>
+  <h3 class="sub-hd rv" style="margin-top:36px"><span class="tag rose">形成外科（木・土）</span></h3>
   <div class="grid g4 rv" data-size data-mw="620px" data-mh="min(460px,100%)">{cat_cards(PLASTIC, "plastic", True)}</div>
  </div>
 </section>
 
 <section class="sec alt" id="first">
  <div class="wrap">
-  <div class="sec-hd rv"><div><p class="eyebrow">First visit</p><h2>初めて受診される方へ</h2><p class="desc">症状やご希望を丁寧に伺い、必要な検査・診察・治療説明を行います。強い痛みや腫れなど急ぎの症状は、お電話でご相談ください。</p></div></div>
+  <div class="sec-hd rv"><div><p class="eyebrow">First visit</p><h2>初めて受診される方へ</h2><p class="desc">急な痛みや腫れは、まずお電話でご相談ください。</p></div></div>
   <ol class="flow rv">
-   <li><b>受付</b>予約時間の少し前にご来院ください</li>
-   <li><b>問診票</b>症状、既往歴、服薬、不安なことなど</li>
-   <li><b>カウンセリング</b>きっかけやご希望を伺います</li>
-   <li><b>診察・検査</b>必要に応じてレントゲン・CTなど</li>
-   <li><b>ご説明</b>状態、治療方法、費用、期間、注意点</li>
-   <li><b>治療開始</b>急ぎの症状は応急処置を優先</li>
-   <li><b>次回予約</b>今後の治療内容とお会計</li>
+   <li><b>受付</b></li>
+   <li><b>問診票</b></li>
+   <li><b>カウンセリング</b></li>
+   <li><b>診察・検査</b></li>
+   <li><b>ご説明</b></li>
+   <li><b>治療開始</b></li>
+   <li><b>次回予約</b></li>
   </ol>
   <h3 class="sub-hd rv" style="margin-top:32px">当日の持ち物</h3>
-  <div class="bring rv">
-   <div><b>保険証・マイナンバーカード</b>各種医療証もあわせてご提示ください</div>
-   <div><b>お薬手帳</b>サプリメントや市販薬も分かる範囲で</div>
-   <div><b>紹介状・検査資料</b>他院のレントゲン、CT、検査結果など</div>
-   <div><b>使用中の装置</b>マウスピース、入れ歯、外れた詰め物など</div>
-  </div>
-  <p class="note rv">服用中のお薬、アレルギー、妊娠中・授乳中、持病（高血圧・糖尿病・心疾患など）、血液をさらさらにする薬の服用、過去の治療で気分が悪くなった経験がある方は、事前にお知らせください。</p>
+  <ul class="bring rv"><li>保険証・マイナンバーカード</li><li>お薬手帳</li><li>紹介状・検査資料</li><li>使用中のマウスピース・入れ歯</li></ul>
  </div>
 </section>
 
 <section class="sec" id="doctor">
  <div class="wrap">
-  <div class="sec-hd rv"><div><p class="eyebrow">Doctor</p><h2>ドクター紹介</h2><p class="desc">経験豊富な歯科医師・形成外科医が在籍し、ご要望やお悩みにしっかりと向き合います。</p></div></div>
+  <div class="sec-hd rv"><div><p class="eyebrow">Doctor</p><h2>ドクター紹介</h2></div></div>
   <div class="grid g6 rv" data-size data-mw="760px" data-mh="min(640px,100%)" data-layout="side">{doc_cards()}</div>
  </div>
 </section>
 
 <section class="sec alt" id="clinic">
  <div class="wrap">
-  <div class="sec-hd rv"><div><p class="eyebrow">Clinic</p><h2>院内紹介</h2><p class="desc">すべての診療室が完全個室。滅菌・感染対策にも力を入れています。</p></div></div>
+  <div class="sec-hd rv"><div><p class="eyebrow">Clinic</p><h2>院内紹介</h2></div></div>
   <div class="grid g4 rv" data-size data-mw="720px" data-mh="min(600px,100%)" data-ma="16/10">{gal_cards()}</div>
   <div class="grid g3 rv" style="margin-top:var(--gap)" data-size data-mw="640px" data-mh="min(620px,100%)">
-   {card("facility","rooms","院内の各スペース","Facilities", sm="受付、診療室、レントゲン室、オペ室、消毒室、医科診療室", cls="r-cat", detail=rooms, more="詳しく見る")}
-   {card("facility","equip","主な医療機器","Equipment", sm="マイクロスコープ、CT、各種レーザー、滅菌器など16種", cls="r-cat", detail=equip + ext("facilities","院内設備ページへ"), more="詳しく見る")}
-   {card("facility","hygiene","滅菌・感染対策","Hygiene", sm="クラスB滅菌機、器材は毎回滅菌したばかりのものを使用", cls="r-cat", detail="<p>院内で使う機材は消毒室で消毒・滅菌しています。小型高圧蒸気滅菌器に関するヨーロッパ規格EN13060に準拠したクラスB滅菌機を導入しています。</p><p>歯を削る機械（タービン・コントラアングルハンドピース・ストレートハンドピース）はそれぞれ20本以上用意し、必ず滅菌したばかりの器材で処置を行います。口腔外バキュームや乾燥・UV殺菌保管庫なども備え、院内感染のリスク低減に努めています。</p>", more="詳しく見る")}
+   {card("facility","rooms","院内の各スペース", cls="r-cat", detail=rooms, more="")}
+   {card("facility","equip","主な医療機器", cls="r-cat", detail=equip + ext("facilities","院内設備ページへ"), more="")}
+   {card("facility","hygiene","滅菌・感染対策", cls="r-cat", detail="<p>院内で使う機材は消毒室で消毒・滅菌しています。小型高圧蒸気滅菌器に関するヨーロッパ規格EN13060に準拠したクラスB滅菌機を導入しています。</p><p>歯を削る機械（タービン・コントラアングルハンドピース・ストレートハンドピース）はそれぞれ20本以上用意し、必ず滅菌したばかりの器材で処置を行います。口腔外バキュームや乾燥・UV殺菌保管庫なども備え、院内感染のリスク低減に努めています。</p>", more="")}
   </div>
  </div>
 </section>
 
 <section class="sec" id="price">
  <div class="wrap">
-  <div class="sec-hd rv"><div><p class="eyebrow">Price</p><h2>料金のめやす（自由診療）</h2><p class="desc">すべて税込です。保険診療にも対応しています。治療前に内容・費用・期間・リスクをご説明します。</p></div></div>
+  <div class="sec-hd rv"><div><p class="eyebrow">Price</p><h2>料金のめやす（自由診療）</h2><p class="desc">税込表記・保険診療にも対応しています。</p></div></div>
   <div class="grid g4 rv" data-size data-mw="640px" data-mh="min(640px,100%)">{price_cards()}</div>
-  <p class="note rv">お支払いは現金・クレジットカードに対応。分割払い（デンタルローン）のご相談も可能です。価格や内容は変更となる場合があります。</p>
+  <p class="note rv">現金・クレジットカード・分割払い（デンタルローン）対応。価格は変更となる場合があります。</p>
  </div>
 </section>
 
 <section class="sec alt" id="faq">
  <div class="wrap">
   <div class="sec-hd rv"><div><p class="eyebrow">FAQ</p><h2>よくあるご質問</h2></div></div>
-  <div class="faq rv">{faq}</div>
+  <div class="faq rv">{faq}</div>{faqbtn}
  </div>
 </section>
 
@@ -459,9 +466,9 @@ def page():
     <div class="map"><iframe title="新宿かえで歯科・形成外科の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%A5%BF%E6%96%B0%E5%AE%BF7-10-19&z=17&output=embed"></iframe></div>
     <p class="addr">{ADDR}<br><a href="https://maps.app.goo.gl/xJKY5APvWMvd3VT86" target="_blank" rel="noopener">Googleマップで開く</a>｜TEL <a href="tel:{TEL.replace('-','')}">{TEL}</a>（予約）／{TEL2}</p>
     <ul class="routes">
-     <li><b>大江戸線 新宿西口駅</b>D5出口を出て、横断歩道を渡った先のローソンのビル4Fです。</li>
-     <li><b>JR新宿駅 西口</b>地上に出て小田急ハルクへ向かい、新宿大ガード西交差点へ。ウエルシア薬局側に渡り直進、ローソンのビル4Fです。</li>
-     <li><b>西武新宿駅</b>西武新宿ペペを出て高架（大ガード）下を直進し、信号を渡って右折。ローソンのビル4Fです。</li>
+     <li><b>大江戸線 新宿西口駅</b></li>
+     <li><b>JR新宿駅 西口</b></li>
+     <li><b>西武新宿駅</b></li>
     </ul>
    </div>
   </div>
