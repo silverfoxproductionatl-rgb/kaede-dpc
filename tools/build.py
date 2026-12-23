@@ -372,9 +372,11 @@ def page():
  </div>
  <div class="wrap"><div class="today" id="today" aria-live="polite"></div></div>
  <div class="wrap facts">
-  <div class="fact"><span class="ic">{I['clock']}</span><div><h3>歯科</h3><p>月木金土 9:30–19:00／火水 10:00–20:30<br>日・祝休診</p></div></div>
-  <div class="fact rose"><span class="ic">{I['leaf']}</span><div><h3>形成外科（保険対応）</h3><p>木・土 9:30–19:00<br>同日に歯科と両方の受診も可能</p></div></div>
-  <div class="fact"><span class="ic">{I['pin']}</span><div><h3>新宿西口駅 徒歩3分</h3><p>西新宿7-10-19 西新宿ビル4F<br>（ローソンのビル）</p></div></div>
+  <div class="facts-box">
+   <div class="fact"><span class="ic">{I['clock']}</span><b>歯科</b><span>月木金土 9:30–19:00／火水 10:00–20:30（日・祝休診）</span></div>
+   <div class="fact rose"><span class="ic">{I['leaf']}</span><b>形成外科</b><span>木・土 9:30–19:00（保険対応）</span></div>
+   <div class="fact"><span class="ic">{I['pin']}</span><b>アクセス</b><span>新宿西口駅 徒歩3分・西新宿ビル4F（ローソンのビル）</span></div>
+  </div>
  </div>
 </section>
 
