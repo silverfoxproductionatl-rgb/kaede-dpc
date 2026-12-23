@@ -355,6 +355,7 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
   .r-doc .en{font-size:9px;letter-spacing:.08em}
   .r-cat .bd{padding:11px 10px;gap:6px}
   .r-cat .ttl{font-size:13px}
+  .kv .hero-cta{display:none}
   .plist{grid-template-columns:1fr 1fr!important;grid-auto-rows:1fr;gap:10px}
   .r-pick{height:auto;flex-direction:column;align-items:stretch}
   .r-pick .en,.r-doc .en{display:none}
