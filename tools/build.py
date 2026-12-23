@@ -529,7 +529,7 @@ def page():
 <div class="modal" id="modal" aria-hidden="true">
  <div class="scrim"></div>
  <div class="stage">
-  <div class="sheet" role="dialog" aria-modal="true"></div>
+  <div class="track"></div>
  </div>
  <button class="m-nav m-prev" type="button" aria-label="前のカード">{I['prev']}</button>
  <button class="m-nav m-next" type="button" aria-label="次のカード">{I['next']}</button>

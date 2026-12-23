@@ -56,52 +56,92 @@
     rv.forEach(el => io.observe(el));
   } else rv.forEach(el => el.classList.add('on'));
 
-  /* ---------- modal ---------- */
+  /* ---------- modal: slide carousel ----------
+     The open card and its neighbours sit side by side on a track.
+     Finger / mouse drag moves the track 1:1, release snaps to the next or
+     previous card, pulling the card down closes it. Every [data-card] uses it. */
   const modal = doc.getElementById('modal');
-  const sheet = modal.querySelector('.sheet');
+  const stage = modal.querySelector('.stage');
+  const track = modal.querySelector('.track');
   const prevB = modal.querySelector('.m-prev'), nextB = modal.querySelector('.m-next');
   const count = modal.querySelector('.m-count');
   const ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  let list = [], idx = 0, opener = null, scrollY = 0, open = false;
+  const GAP = 24;
+  let list = [], idx = 0, opener = null, scrollY = 0, open = false, busy = false;
 
   const cards = [...doc.querySelectorAll('[data-card]')];
   cards.forEach(c => {
     c.setAttribute('role', 'button'); c.tabIndex = 0;
     c.setAttribute('aria-haspopup', 'dialog');
     c.querySelectorAll('img').forEach(i => i.draggable = false);
-    c.addEventListener('click', e => { if (c._moved) return; openAt(c); });
+    c.addEventListener('click', () => openAt(c));
     c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAt(c); } });
   });
 
-  function render() {
-    const c = list[idx];
-    const g = c.closest('[data-size]') || c.parentElement;
-    sheet.style.setProperty('--mw', g.dataset.mw || '720px');
-    sheet.style.setProperty('--mh', g.dataset.mh || 'min(640px,100%)');
-    sheet.style.setProperty('--ma', g.dataset.ma || '16/9');
-    modal.style.setProperty('--mw', g.dataset.mw || '720px');
-    sheet.classList.toggle('rose', c.classList.contains('rose'));
-    sheet.classList.toggle('side', g.dataset.layout === 'side');
+  const wrapI = i => (i + list.length) % list.length;
+
+  function panelHTML(c) {
     const det = c.querySelector('.detail');
     const img = c.dataset.img;
-    let head = '';
-    if (img) head = `<div class="m-media"><img src="${img}" alt="${c.dataset.alt || ''}" draggable="false"><button class="m-close" type="button" aria-label="閉じる">${ICON_X}</button></div>`;
-    else head = `<div class="m-head"><button class="m-close" type="button" aria-label="閉じる">${ICON_X}</button><div class="en" style="font-size:11px;letter-spacing:.16em;color:var(--gold-d)">${c.dataset.en || ''}</div><h3 style="font-size:20px">${c.dataset.title || ''}</h3></div>`;
-    const hint = list.length > 1 ? `<p class="m-hint">左右にスワイプ（ドラッグ）で次のカードへ／下にスワイプで閉じる</p>` : '';
-    sheet.innerHTML = head + `<div class="m-body" tabindex="-1">${det ? det.innerHTML : ''}${hint}</div>`;
-    sheet.querySelector('.m-close').addEventListener('click', close);
-    sheet.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', ev => {
-      ev.preventDefault(); const tgt = doc.getElementById('c-' + a.dataset.jump);
-      if (!tgt) return; const grp = tgt.dataset.group; list = cards.filter(x => x.dataset.group === grp); idx = list.indexOf(tgt); render();
+    const head = img
+      ? `<div class="m-media"><img src="${img}" alt="${c.dataset.alt || ''}" draggable="false"><button class="m-close" type="button" aria-label="閉じる">${ICON_X}</button></div>`
+      : `<div class="m-head"><button class="m-close" type="button" aria-label="閉じる">${ICON_X}</button><div class="en">${c.dataset.en || ''}</div><h3>${c.dataset.title || ''}</h3></div>`;
+    let inner = det ? det.innerHTML : '';
+    if (!img && det) {
+      /* the header already shows the title: drop the repeated heading in the text */
+      const t = doc.createElement('div'); t.innerHTML = inner;
+      const h = t.firstElementChild; if (h && h.tagName === 'H3') { h.remove(); const en = t.firstElementChild; if (en && en.classList.contains('en')) en.remove(); }
+      inner = t.innerHTML;
+    }
+    return head + `<div class="m-body">${inner}</div>`;
+  }
+
+  function makePanel(c, role) {
+    const g = c.closest('[data-size]') || c.parentElement;
+    const p = doc.createElement('div');
+    p.className = 'sheet ' + role + (c.classList.contains('rose') ? ' rose' : '') + (g.dataset.layout === 'side' ? ' side' : '');
+    if (role === 'cur') { p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true'); p.setAttribute('aria-label', c.dataset.title || '詳細'); }
+    else { p.setAttribute('aria-hidden', 'true'); p.inert = true; }
+    p.innerHTML = panelHTML(c);
+    p.querySelectorAll('img').forEach(i => i.draggable = false);
+    p.querySelector('.m-close').addEventListener('click', close);
+    p.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', ev => {
+      ev.preventDefault(); const t = doc.getElementById('c-' + a.dataset.jump); if (t) { close(); setTimeout(() => openAt(t), 320); }
     }));
-    sheet.querySelectorAll('img').forEach(i => i.draggable = false);
-    sheet.setAttribute('aria-label', c.dataset.title || c.querySelector('.ttl')?.textContent || '詳細');
+    return p;
+  }
+
+  function sizeFor(c) {
+    const g = c.closest('[data-size]') || c.parentElement;
+    modal.style.setProperty('--mw', g.dataset.mw || '720px');
+    modal.style.setProperty('--mh', g.dataset.mh || 'min(640px,100%)');
+    modal.style.setProperty('--ma', g.dataset.ma || '16/9');
+  }
+
+  function step() {
+    const cur = track.querySelector('.cur'), nx = track.querySelector('.next');
+    if (cur && nx) return nx.offsetLeft - cur.offsetLeft;
+    return (cur ? cur.offsetWidth : 0) + GAP;
+  }
+  function setX(x, anim) {
+    track.style.transition = anim ? 'transform .38s cubic-bezier(.2,.7,.2,1)' : 'none';
+    track.style.transform = `translate3d(${x}px,0,0)`;
+  }
+  function render() {
+    const c = list[idx];
+    sizeFor(c);
+    track.innerHTML = '';
+    if (list.length > 1) track.appendChild(makePanel(list[wrapI(idx - 1)], 'prev'));
+    track.appendChild(makePanel(c, 'cur'));
+    if (list.length > 1) track.appendChild(makePanel(list[wrapI(idx + 1)], 'next'));
+    setX(list.length > 1 ? -step() : 0, false);
     const many = list.length > 1;
     prevB.hidden = nextB.hidden = !many;
     count.textContent = many ? `${idx + 1} / ${list.length}` : '';
   }
 
   function openAt(c) {
+    if (open) return;
     const grp = c.dataset.group;
     list = grp ? cards.filter(x => x.dataset.group === grp) : [c];
     idx = list.indexOf(c); opener = c;
@@ -109,50 +149,53 @@
     body.style.top = `-${scrollY}px`; body.classList.add('lock');
     modal.classList.add('show'); modal.setAttribute('aria-hidden', 'false');
     render(); open = true;
-    requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add('in')));
-    setTimeout(() => sheet.querySelector('.m-close')?.focus({ preventScroll: true }), 60);
+    requestAnimationFrame(() => { render(); requestAnimationFrame(() => modal.classList.add('in')); });
+    setTimeout(() => track.querySelector('.cur .m-close')?.focus({ preventScroll: true }), 80);
   }
 
   function close() {
     if (!open) return; open = false;
     modal.classList.remove('in');
-    sheet.style.transform = '';
     setTimeout(() => {
       modal.classList.remove('show'); modal.setAttribute('aria-hidden', 'true');
+      track.innerHTML = '';
       body.classList.remove('lock'); body.style.top = '';
       window.scrollTo({ top: scrollY, behavior: 'instant' });
       opener && opener.focus({ preventScroll: true });
-    }, reduce ? 0 : 280);
+    }, reduce ? 0 : 300);
   }
 
   function go(dir) {
-    if (list.length < 2) return;
-    const out = dir > 0 ? -1 : 1;
-    const swap = () => {
-      idx = (idx + dir + list.length) % list.length; render();
-      sheet.style.transition = 'none';
-      sheet.style.transform = `translateX(${-out * 40}px)`; sheet.style.opacity = '0';
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        sheet.style.transition = ''; sheet.style.transform = ''; sheet.style.opacity = '';
-      }));
-      sheet.querySelector('.m-close')?.focus({ preventScroll: true });
-    };
-    if (reduce) { idx = (idx + dir + list.length) % list.length; render(); return; }
-    sheet.style.transform = `translateX(${out * 60}px)`; sheet.style.opacity = '0';
-    setTimeout(swap, 160);
+    if (list.length < 2 || busy) return;
+    busy = true;
+    track.classList.add('moving');
+    setX(-step() - dir * step(), !reduce);
+    setTimeout(() => {
+      idx = wrapI(idx + dir); render();
+      track.classList.remove('moving'); busy = false;
+      track.querySelector('.cur .m-close')?.focus({ preventScroll: true });
+    }, reduce ? 0 : 380);
   }
   prevB.addEventListener('click', () => go(-1));
   nextB.addEventListener('click', () => go(1));
   modal.querySelector('.scrim').addEventListener('click', close);
-  modal.querySelector('.stage').addEventListener('click', e => { if (e.target === e.currentTarget) close(); });
+  stage.addEventListener('click', e => {
+    if (dragMoved) return;
+    if (!e.target.closest('.sheet.cur')) {
+      const s = e.target.closest('.sheet');
+      if (s && s.classList.contains('next')) return go(1);
+      if (s && s.classList.contains('prev')) return go(-1);
+      close();
+    }
+  });
 
   doc.addEventListener('keydown', e => {
     if (!open) return;
     if (e.key === 'Escape') { e.preventDefault(); close(); }
-    else if (e.key === 'ArrowRight' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); go(1); }
-    else if (e.key === 'ArrowLeft' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); go(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
     else if (e.key === 'Tab') {
-      const f = [...modal.querySelectorAll('button:not([hidden]),a[href],[tabindex="0"]')].filter(x => x.offsetParent !== null);
+      const f = [...modal.querySelectorAll('.sheet.cur a[href], .sheet.cur button, .m-nav:not([hidden])')].filter(x => x.offsetParent !== null);
       if (!f.length) return;
       const first = f[0], last = f[f.length - 1];
       if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -160,54 +203,91 @@
     }
   });
 
-  /* swipe / mouse drag: horizontal = next/prev, down = close */
-  let sx = 0, sy = 0, dx = 0, dy = 0, axis = null, down = false, pid = null, startScroll = 0;
-  sheet.addEventListener('pointerdown', e => {
-    if (e.button !== 0) return;
-    if (e.target.closest('a,button,input,select,textarea,summary')) return;
-    down = true; axis = null; sx = e.clientX; sy = e.clientY; dx = dy = 0; pid = e.pointerId;
-    const b = sheet.querySelector('.m-body'); startScroll = b ? b.scrollTop : 0;
+  /* ---------- drag: touch, pen and mouse ---------- */
+  let down = false, pid = null, sx = 0, sy = 0, dx = 0, dy = 0, axis = null, t0 = 0, startScroll = 0, dragMoved = false, base = 0;
+  const curSheet = () => track.querySelector('.sheet.cur');
+
+  stage.addEventListener('pointerdown', e => {
+    if (!open || busy || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (e.target.closest('a,button,input,select,textarea,summary,label')) return;
+    down = true; pid = e.pointerId; axis = null; dragMoved = false;
+    sx = e.clientX; sy = e.clientY; dx = dy = 0; t0 = performance.now();
+    const b = curSheet()?.querySelector('.m-body'); startScroll = b ? b.scrollTop : 0;
+    base = list.length > 1 ? -step() : 0;
   });
   addEventListener('pointermove', e => {
     if (!down || e.pointerId !== pid) return;
     dx = e.clientX - sx; dy = e.clientY - sy;
-    if (!axis && Math.hypot(dx, dy) > 8) {
+    if (!axis) {
+      if (Math.hypot(dx, dy) < 6) return;
       axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-      if (axis === 'y' && (dy < 0 || startScroll > 0 || e.target.closest?.('.m-body') && sheet.querySelector('.m-body').scrollTop > 0)) { down = false; return; }
+      const inBody = e.target.closest && e.target.closest('.m-body');
       if (axis === 'x' && list.length < 2) { down = false; return; }
-      sheet.classList.add('dragging');
-      try { sheet.setPointerCapture(pid); } catch (_) {}
+      /* scrolling up, or down while the card text is scrolled: leave it to the page */
+      if (axis === 'y' && (dy < 0 || (inBody && startScroll > 0))) { down = false; return; }
+      if (axis === 'y' && e.pointerType === 'mouse' && inBody && curSheet().querySelector('.m-body').scrollHeight > curSheet().querySelector('.m-body').clientHeight && startScroll > 0) { down = false; return; }
+      dragMoved = true;
+      modal.classList.add('dragging');
+      try { stage.setPointerCapture(pid); } catch (_) {}
       window.getSelection()?.removeAllRanges();
     }
-    if (axis === 'x') { e.preventDefault(); sheet.style.transform = `translateX(${dx}px) rotate(${dx / 60}deg)`; }
-    if (axis === 'y') { e.preventDefault(); sheet.style.transform = `translateY(${Math.max(0, dy)}px)`; sheet.style.opacity = String(1 - Math.min(.5, dy / 600)); }
+    e.preventDefault();
+    if (axis === 'x') setX(base + dx, false);
+    else {
+      const y = Math.max(0, dy);
+      const s = curSheet(); s.style.transition = 'none';
+      s.style.transform = `translateY(${y}px) scale(${1 - Math.min(.06, y / 2000)})`;
+      modal.querySelector('.scrim').style.opacity = String(1 - Math.min(.7, y / 500));
+    }
   }, { passive: false });
   const end = e => {
     if (!down || (e && e.pointerId !== pid)) return;
-    down = false; sheet.classList.remove('dragging');
-    const w = sheet.offsetWidth;
-    if (axis === 'x' && Math.abs(dx) > Math.min(110, w * .22)) { go(dx < 0 ? 1 : -1); }
-    else if (axis === 'y' && dy > 110) { sheet.style.opacity = ''; close(); }
-    else { sheet.style.transform = ''; sheet.style.opacity = ''; }
+    down = false; modal.classList.remove('dragging');
+    const dt = Math.max(1, performance.now() - t0), w = step();
+    const s = curSheet();
+    if (axis === 'x') {
+      const fast = Math.abs(dx) / dt > .45 && Math.abs(dx) > 30;
+      if (Math.abs(dx) > w * .18 || fast) {
+        const dir = dx < 0 ? 1 : -1; busy = true;
+        setX(base - dir * w, !reduce);
+        setTimeout(() => { idx = wrapI(idx + dir); render(); busy = false; track.querySelector('.cur .m-close')?.focus({ preventScroll: true }); }, reduce ? 0 : 380);
+      } else setX(base, true);
+    } else if (axis === 'y' && s) {
+      const fast = dy / dt > .5 && dy > 40;
+      modal.querySelector('.scrim').style.opacity = '';
+      if (dy > 110 || fast) {
+        s.style.transition = 'transform .3s ease, opacity .3s ease';
+        s.style.transform = `translateY(${window.innerHeight * .6}px)`; s.style.opacity = '0';
+        close();
+      } else { s.style.transition = 'transform .3s cubic-bezier(.2,.7,.2,1)'; s.style.transform = ''; }
+    }
     axis = null;
+    setTimeout(() => { dragMoved = false; }, 0);
   };
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
-  sheet.addEventListener('dragstart', e => e.preventDefault());
+  stage.addEventListener('dragstart', e => e.preventDefault());
+  /* mouse: no text selection while a drag decides its direction */
+  stage.addEventListener('selectstart', e => { if (down && !e.target.closest('input,textarea')) e.preventDefault(); });
 
-  /* touch: stop the page/browser from treating a horizontal swipe as back-navigation */
+  /* touch: own horizontal swipes and the pull-down; keep normal scrolling inside the card */
   let tsx = 0, tsy = 0, tScroll = 0;
-  sheet.addEventListener('touchstart', e => {
+  stage.addEventListener('touchstart', e => {
     const p = e.touches[0]; tsx = p.clientX; tsy = p.clientY;
-    const b = sheet.querySelector('.m-body'); tScroll = b ? b.scrollTop : 0;
+    const b = curSheet()?.querySelector('.m-body'); tScroll = b ? b.scrollTop : 0;
   }, { passive: true });
-  sheet.addEventListener('touchmove', e => {
+  stage.addEventListener('touchmove', e => {
+    if (e.touches.length > 1) return;
     const p = e.touches[0], ddx = p.clientX - tsx, ddy = p.clientY - tsy;
-    if (axis === 'x' || (Math.abs(ddx) > Math.abs(ddy) && list.length > 1)) { e.preventDefault(); return; }
-    /* pull down from the top of the card = close gesture, not page scroll */
-    if (ddy > 0 && tScroll <= 0 && Math.abs(ddy) > Math.abs(ddx)) e.preventDefault();
+    if (axis === 'x' || (axis === null && Math.abs(ddx) > Math.abs(ddy) && list.length > 1)) { e.preventDefault(); return; }
+    if (axis === 'y' || (ddy > 0 && tScroll <= 0 && Math.abs(ddy) > Math.abs(ddx))) e.preventDefault();
   }, { passive: false });
 
-  /* open card from URL hash (#doctor-abe etc.) */
-  const fromHash = () => { const el = location.hash && doc.getElementById('c-' + location.hash.slice(1)); if (el && el.matches('[data-card]')) openAt(el); };
+  addEventListener('resize', () => { if (open && !busy) setX(list.length > 1 ? -step() : 0, false); });
+
+  /* open a card from the URL (#c-doctor-abe) */
+  const fromHash = () => {
+    const el = location.hash && doc.getElementById(location.hash.slice(1).replace(/^(?!c-)/, 'c-'));
+    if (el && el.matches('[data-card]')) setTimeout(() => openAt(el), 50);
+  };
   fromHash();
 })();
