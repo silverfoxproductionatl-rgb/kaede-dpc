@@ -347,6 +347,7 @@ def page():
   </div>
   <button class="menu-btn" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="spnav"><span></span><span></span><span></span></button>
  </div>
+ <div class="hd-bar"><a href="tel:{TEL.replace('-','')}">{I['tel']}電話予約</a><a class="gold" href="{WEB}" target="_blank" rel="noopener">{I['cal']}WEB予約</a></div>
 </header>
 <nav class="spnav" id="spnav" aria-label="スマートフォン用メニュー"><ul>{spnav}</ul></nav>
 
@@ -524,7 +525,6 @@ def page():
  </div>
 </footer>
 
-<div class="mbar"><a class="btn btn-line" href="tel:{TEL.replace('-','')}">{I['tel']}電話予約</a><a class="btn btn-gold" href="{WEB}" target="_blank" rel="noopener">{I['cal']}WEB予約</a></div>
 
 <div class="modal" id="modal" aria-hidden="true">
  <div class="scrim"></div>
