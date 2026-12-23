@@ -80,10 +80,10 @@ p{margin:0 0 .9em}
 .mosaic .m2 img{animation-delay:-6s}.mosaic .m3 img{animation-delay:-12s}.mosaic .m4 img{animation-delay:-3s}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
 .strip{overflow:hidden;padding:0 0 56px;background:var(--bg)}
-.strip-track{display:flex;gap:12px;width:max-content;animation:mq 60s linear infinite}
+.strip-track{display:flex;gap:12px;width:max-content;animation:mq 60s linear infinite;will-change:transform;backface-visibility:hidden}
 .strip:hover .strip-track{animation-play-state:paused}
 .strip img{height:220px;width:auto;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius);flex:none}
-@keyframes mq{to{transform:translateX(calc(-50% - 6px))}}
+@keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-50% - 6px),0,0)}}
 .today{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:13.5px;color:var(--ink-2);flex-wrap:wrap}
 .today b{font-weight:600;color:var(--ink)}
 .dot{width:8px;height:8px;border-radius:50%;background:#7aa36b;flex:none}
@@ -342,6 +342,12 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
 @media (max-width:640px){
   :root{--hh:87px;--gap:10px}
   body{font-size:14.5px}
+  /* smoother scrolling on phones: solid header (no blur), no reveal motion, crossfade only */
+  .hd{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;transform:translateZ(0)}
+  .rv{opacity:1;transform:none;transition:none}
+  .kv-slides img,.kv-slides img.on{transform:none;transition:opacity 1.4s ease}
+  .card:hover,.r-pick:hover,.lnk:hover{transform:none}
+  .card:hover .ph img{transform:none}
   .hd .wrap{height:52px}
   .hd-bar{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 10px 7px}
   .hd-bar a{display:flex;align-items:center;justify-content:center;gap:5px;height:28px;border-radius:999px;font-size:12px;font-weight:500;text-decoration:none;border:1px solid var(--gold);color:var(--gold-d);background:#fff}

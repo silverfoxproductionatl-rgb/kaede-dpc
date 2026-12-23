@@ -7,8 +7,11 @@
 
   /* ---------- header / sp menu ---------- */
   const hd = doc.querySelector('.hd');
-  const setHH = () => doc.documentElement.style.setProperty('--hh', hd.offsetHeight + 'px');
-  setHH(); addEventListener('resize', setHH);
+  /* header height -> --hh, only when it really changes (iOS fires resize while the address bar moves) */
+  let lastHH = 0;
+  const setHH = () => { const h = Math.round(hd.getBoundingClientRect().height); if (h && h !== lastHH) { lastHH = h; doc.documentElement.style.setProperty('--hh', h + 'px'); } };
+  setHH();
+  if ('ResizeObserver' in window) new ResizeObserver(setHH).observe(hd); else addEventListener('orientationchange', setHH);
   const mb = doc.querySelector('.menu-btn');
   mb && mb.addEventListener('click', () => {
     const open = body.classList.toggle('menu-open');
@@ -51,7 +54,8 @@
 
   /* ---------- reveal ---------- */
   const rv = doc.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window && !reduce) {
+  const small = matchMedia('(max-width:640px)').matches;
+  if ('IntersectionObserver' in window && !reduce && !small) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     rv.forEach(el => io.observe(el));
   } else rv.forEach(el => el.classList.add('on'));
@@ -282,7 +286,8 @@
     if (axis === 'y' || (ddy > 0 && tScroll <= 0 && Math.abs(ddy) > Math.abs(ddx))) e.preventDefault();
   }, { passive: false });
 
-  addEventListener('resize', () => { if (open && !busy) setX(list.length > 1 ? -step() : 0, false); });
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; if (open && !busy) setX(list.length > 1 ? -step() : 0, false); });
 
   /* open a card from the URL (#c-doctor-abe) */
   const fromHash = () => {
