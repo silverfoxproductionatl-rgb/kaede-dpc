@@ -275,7 +275,7 @@ p{margin:0 0 .9em}
 .m-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.88);box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer;display:grid;place-items:center;z-index:3}
 .m-close:hover{background:#fff}
 .m-close svg{width:18px;height:18px;stroke:var(--ink)}
-.m-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:22px 28px 28px;user-select:text;-webkit-user-select:text;font-size:14.5px}
+.m-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;padding:22px 28px 28px;user-select:text;-webkit-user-select:text;font-size:14.5px}
 .m-body h3{font-size:21px;margin-bottom:4px}
 .m-body h4{font-family:var(--serif);font-size:15.5px;margin:20px 0 6px;padding-left:10px;border-left:3px solid var(--gold)}
 .m-body .en{font-size:11px;letter-spacing:.16em;color:var(--gold-d);text-transform:uppercase;margin-bottom:12px}

@@ -223,13 +223,13 @@
     if (!down || e.pointerId !== pid) return;
     dx = e.clientX - sx; dy = e.clientY - sy;
     if (!axis) {
-      if (Math.hypot(dx, dy) < 6) return;
+      if (Math.hypot(dx, dy) < 10) return;
       axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
       const inBody = e.target.closest && e.target.closest('.m-body');
-      if (axis === 'x' && list.length < 2) { down = false; return; }
+      if (axis === 'x' && list.length < 2) { down = false; axis = null; return; }
       /* scrolling up, or down while the card text is scrolled: leave it to the page */
-      if (axis === 'y' && (dy < 0 || (inBody && startScroll > 0))) { down = false; return; }
-      if (axis === 'y' && e.pointerType === 'mouse' && inBody && curSheet().querySelector('.m-body').scrollHeight > curSheet().querySelector('.m-body').clientHeight && startScroll > 0) { down = false; return; }
+      if (axis === 'y' && (dy < 0 || (inBody && startScroll > 0))) { down = false; axis = null; return; }
+      if (axis === 'y' && e.pointerType === 'mouse' && inBody && curSheet().querySelector('.m-body').scrollHeight > curSheet().querySelector('.m-body').clientHeight && startScroll > 0) { down = false; axis = null; return; }
       dragMoved = true;
       modal.classList.add('dragging');
       try { stage.setPointerCapture(pid); } catch (_) {}
@@ -282,8 +282,13 @@
   stage.addEventListener('touchmove', e => {
     if (e.touches.length > 1) return;
     const p = e.touches[0], ddx = p.clientX - tsx, ddy = p.clientY - tsy;
-    if (axis === 'x' || (axis === null && Math.abs(ddx) > Math.abs(ddy) && list.length > 1)) { e.preventDefault(); return; }
-    if (axis === 'y' || (ddy > 0 && tScroll <= 0 && Math.abs(ddy) > Math.abs(ddx))) e.preventDefault();
+    if (down && axis === 'x') { e.preventDefault(); return; }
+    if (down && axis === 'y') { e.preventDefault(); return; }
+    /* decide only after a clear movement, so a normal scroll inside the card is never blocked */
+    if (Math.abs(ddx) < 10 && Math.abs(ddy) < 10) return;
+    if (list.length > 1 && Math.abs(ddx) > Math.abs(ddy) * 1.3) { e.preventDefault(); return; }
+    /* pull down while the text is at its top = close gesture */
+    if (ddy > 0 && tScroll <= 0 && Math.abs(ddy) > Math.abs(ddx) * 1.3) e.preventDefault();
   }, { passive: false });
 
   let lastW = innerWidth;
