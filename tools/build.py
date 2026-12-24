@@ -333,7 +333,7 @@ def page():
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho+B1:wght@500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/fac-3.webp">
 <link rel="stylesheet" href="assets/style.css?v={V}">
-<script>try{{if(sessionStorage.getItem("kaedeCover")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-cover");else document.documentElement.classList.add("covering")}}catch(e){{document.documentElement.classList.add("no-cover")}}</script>
+<script>try{{if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-cover");else document.documentElement.classList.add("covering")}}catch(e){{document.documentElement.classList.add("no-cover")}}</script>
 <script type="application/ld+json">{JSONLD}</script>
 </head>
 <body>

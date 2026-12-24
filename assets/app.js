@@ -4,13 +4,12 @@
 (() => {
   const doc = document, body = doc.body;
 
-  /* ---------- opening cover (about 2.4s, once per visit, tap or any key skips) ---------- */
+  /* ---------- opening cover (about 2.5s, every page load, tap or any key skips) ---------- */
   const cover = doc.getElementById('cover'), root = doc.documentElement;
   if (cover && root.classList.contains('covering')) {
     let done = false;
     const lift = () => {
       if (done) return; done = true;
-      try { sessionStorage.setItem('kaedeCover', '1'); } catch (_) {}
       cover.classList.add('out');
       setTimeout(() => root.classList.remove('covering'), 450);
       setTimeout(() => { cover.remove(); }, 1100);
