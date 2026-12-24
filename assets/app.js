@@ -3,6 +3,25 @@
    data-group can be browsed with swipe, mouse drag, arrows and ← → keys. */
 (() => {
   const doc = document, body = doc.body;
+
+  /* ---------- opening cover (about 2.4s, once per visit, tap or any key skips) ---------- */
+  const cover = doc.getElementById('cover'), root = doc.documentElement;
+  if (cover && root.classList.contains('covering')) {
+    let done = false;
+    const lift = () => {
+      if (done) return; done = true;
+      try { sessionStorage.setItem('kaedeCover', '1'); } catch (_) {}
+      cover.classList.add('out');
+      setTimeout(() => root.classList.remove('covering'), 450);
+      setTimeout(() => { cover.remove(); }, 1100);
+    };
+    const timer = setTimeout(lift, 2500);
+    const skip = () => { clearTimeout(timer); lift(); };
+    cover.addEventListener('click', skip);
+    cover.addEventListener('touchstart', skip, { passive: true });
+    addEventListener('keydown', skip, { once: true });
+    addEventListener('wheel', skip, { once: true, passive: true });
+  } else if (cover) cover.remove();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- header / sp menu ---------- */

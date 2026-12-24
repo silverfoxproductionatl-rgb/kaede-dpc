@@ -333,9 +333,19 @@ def page():
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho+B1:wght@500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/fac-3.webp">
 <link rel="stylesheet" href="assets/style.css?v={V}">
+<script>try{{if(sessionStorage.getItem("kaedeCover")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-cover");else document.documentElement.classList.add("covering")}}catch(e){{document.documentElement.classList.add("no-cover")}}</script>
 <script type="application/ld+json">{JSONLD}</script>
 </head>
 <body>
+<div id="cover" aria-hidden="true">
+ <div class="cv-leaves"><i class="lf lf1"><svg viewBox="0 0 24 24"><path d="M12 1.5l1.7 4 2.7-1.5-.7 4.2 3.7-1-2.1 3.5 3.2 1-3.8 2.5 1 1.7-4.5-.4.2 4.8h-2.4l.2-4.8-4.5.4 1-1.7-3.8-2.5 3.2-1-2.1-3.5 3.7 1-.7-4.2 2.7 1.5z"/></svg></i><i class="lf lf2"><svg viewBox="0 0 24 24"><path d="M12 1.5l1.7 4 2.7-1.5-.7 4.2 3.7-1-2.1 3.5 3.2 1-3.8 2.5 1 1.7-4.5-.4.2 4.8h-2.4l.2-4.8-4.5.4 1-1.7-3.8-2.5 3.2-1-2.1-3.5 3.7 1-.7-4.2 2.7 1.5z"/></svg></i><i class="lf lf3"><svg viewBox="0 0 24 24"><path d="M12 1.5l1.7 4 2.7-1.5-.7 4.2 3.7-1-2.1 3.5 3.2 1-3.8 2.5 1 1.7-4.5-.4.2 4.8h-2.4l.2-4.8-4.5.4 1-1.7-3.8-2.5 3.2-1-2.1-3.5 3.7 1-.7-4.2 2.7 1.5z"/></svg></i><i class="lf lf4"><svg viewBox="0 0 24 24"><path d="M12 1.5l1.7 4 2.7-1.5-.7 4.2 3.7-1-2.1 3.5 3.2 1-3.8 2.5 1 1.7-4.5-.4.2 4.8h-2.4l.2-4.8-4.5.4 1-1.7-3.8-2.5 3.2-1-2.1-3.5 3.7 1-.7-4.2 2.7 1.5z"/></svg></i><i class="lf lf5"><svg viewBox="0 0 24 24"><path d="M12 1.5l1.7 4 2.7-1.5-.7 4.2 3.7-1-2.1 3.5 3.2 1-3.8 2.5 1 1.7-4.5-.4.2 4.8h-2.4l.2-4.8-4.5.4 1-1.7-3.8-2.5 3.2-1-2.1-3.5 3.7 1-.7-4.2 2.7 1.5z"/></svg></i><i class="lf lf6"><svg viewBox="0 0 24 24"><path d="M12 1.5l1.7 4 2.7-1.5-.7 4.2 3.7-1-2.1 3.5 3.2 1-3.8 2.5 1 1.7-4.5-.4.2 4.8h-2.4l.2-4.8-4.5.4 1-1.7-3.8-2.5 3.2-1-2.1-3.5 3.7 1-.7-4.2 2.7 1.5z"/></svg></i></div>
+ <div class="cv-mid">
+  <img class="cv-logo" src="img/logo.png" alt="" width="366" height="60">
+  <svg class="cv-smile" viewBox="0 0 200 40" fill="none"><path d="M8 8 Q100 52 192 8"/></svg>
+  <p class="cv-sub">Shinjuku Kaede Dental &amp; Plastic Surgery</p>
+ </div>
+ <button class="cv-skip" type="button" tabindex="-1">SKIP</button>
+</div>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="hd">
  <div class="wrap">
