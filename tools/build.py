@@ -392,7 +392,7 @@ def page():
 
 <section class="sec" id="pickup">
  <div class="wrap">
-  <div class="sec-hd rv"><div><p class="eyebrow">Pick up</p><h2>お悩みから選ぶ</h2></div></div>
+  <div class="sec-hd rv"><div><h2>お悩みから選ぶ</h2></div></div>
   <div class="plist rv" data-size data-mw="680px" data-mh="min(660px,100%)">{pick_cards()}</div>
  </div>
 </section>
@@ -401,14 +401,14 @@ def page():
 
 <section class="sec alt" id="feature">
  <div class="wrap">
-  <div class="sec-hd rv"><div><p class="eyebrow">Feature</p><h2>当院の4つの特長</h2></div></div>
+  <div class="sec-hd rv"><div><h2>当院の4つの特長</h2></div></div>
   <div class="grid g4 rv" data-size data-mw="640px" data-mh="min(620px,100%)" data-ma="4/3">{feat_cards()}</div>
  </div>
 </section>
 
 <section class="sec" id="menu">
  <div class="wrap">
-  <div class="sec-hd rv"><div><p class="eyebrow">Menu</p><h2>診療案内</h2></div><a class="btn btn-line" href="#price">料金表を見る</a></div>
+  <div class="sec-hd rv"><div><h2>診療案内</h2></div><a class="btn btn-line" href="#price">料金表を見る</a></div>
   <h3 class="sub-hd rv"><span class="tag">歯科</span></h3>
   <div class="grid g5 rv" data-size data-mw="620px" data-mh="min(520px,100%)">{cat_cards(DENTAL, "dental")}</div>
   <h3 class="sub-hd rv" style="margin-top:36px"><span class="tag rose">形成外科（木・土）</span></h3>
@@ -418,7 +418,7 @@ def page():
 
 <section class="sec alt" id="first">
  <div class="wrap">
-  <div class="sec-hd rv"><div><p class="eyebrow">First visit</p><h2>初めて受診される方へ</h2><p class="desc">急な痛みや腫れは、まずお電話でご相談ください。</p></div></div>
+  <div class="sec-hd rv"><div><h2>初めて受診される方へ</h2><p class="desc">急な痛みや腫れは、まずお電話でご相談ください。</p></div></div>
   <div class="steps-ph rv">
    <figure><img src="img/shoot/guide.webp" alt="受付でのご案内" loading="lazy"><figcaption>受付・問診</figcaption></figure>
    <figure><img src="img/shoot/explain.webp" alt="画像を見ながらのご説明" loading="lazy"><figcaption>診察・ご説明</figcaption></figure>
@@ -440,14 +440,14 @@ def page():
 
 <section class="sec" id="doctor">
  <div class="wrap">
-  <div class="sec-hd rv"><div><p class="eyebrow">Doctor</p><h2>ドクター紹介</h2></div></div>
+  <div class="sec-hd rv"><div><h2>ドクター紹介</h2></div></div>
   <div class="grid g6 rv" data-size data-mw="760px" data-mh="min(640px,100%)" data-layout="side">{doc_cards()}</div>
  </div>
 </section>
 
 <section class="sec team-sec" id="team">
  <div class="wrap">
-  <div class="sec-hd rv"><div><p class="eyebrow">Team</p><h2>スタッフ</h2></div></div>
+  <div class="sec-hd rv"><div><h2>スタッフ</h2></div></div>
   <div class="team rv">
    <figure class="t-main"><img style="object-position:50% 75%" src="img/shoot/team.webp" alt="新宿かえで歯科・形成外科のスタッフ一同" loading="lazy"></figure>
    <figure><img src="img/shoot/team-dr.webp" alt="院長とスタッフ" loading="lazy"></figure>
@@ -460,7 +460,7 @@ def page():
 
 <section class="sec alt" id="clinic">
  <div class="wrap">
-  <div class="sec-hd rv"><div><p class="eyebrow">Clinic</p><h2>院内紹介</h2></div></div>
+  <div class="sec-hd rv"><div><h2>院内紹介</h2></div></div>
   <div class="grid g4 rv" data-size data-mw="720px" data-mh="min(600px,100%)" data-ma="16/10">{gal_cards()}</div>
   <div class="grid g3 rv" style="margin-top:var(--gap)" data-size data-mw="640px" data-mh="min(620px,100%)">
    {card("facility","rooms","院内の各スペース", cls="r-cat", detail=rooms, more="")}
@@ -472,7 +472,7 @@ def page():
 
 <section class="sec" id="price">
  <div class="wrap">
-  <div class="sec-hd rv"><div><p class="eyebrow">Price</p><h2>料金のめやす（自由診療）</h2><p class="desc">税込表記・保険診療にも対応しています。</p></div></div>
+  <div class="sec-hd rv"><div><h2>料金のめやす（自由診療）</h2><p class="desc">税込表記・保険診療にも対応しています。</p></div></div>
   <div class="grid g4 rv" data-size data-mw="640px" data-mh="min(640px,100%)">{price_cards()}</div>
   <p class="note rv">現金・クレジットカード・分割払い（デンタルローン）対応。価格は変更となる場合があります。</p>
  </div>
@@ -480,14 +480,14 @@ def page():
 
 <section class="sec alt" id="faq">
  <div class="wrap">
-  <div class="sec-hd rv"><div><p class="eyebrow">FAQ</p><h2>よくあるご質問</h2></div></div>
+  <div class="sec-hd rv"><div><h2>よくあるご質問</h2></div></div>
   <div class="faq rv">{faq}</div>{faqbtn}
  </div>
 </section>
 
 <section class="sec" id="access">
  <div class="wrap">
-  <div class="sec-hd rv"><div><p class="eyebrow">Access &amp; Hours</p><h2>診療時間・アクセス</h2></div></div>
+  <div class="sec-hd rv"><div><h2>診療時間・アクセス</h2></div></div>
   <div class="two rv">
    <div>
     {hours_table()}
@@ -510,7 +510,7 @@ def page():
 <section class="sec alt" id="news">
  <div class="wrap two">
   <div class="rv">
-   <div class="sec-hd"><div><p class="eyebrow">News</p><h2>お知らせ</h2></div><a class="btn btn-line" href="{OLD}blog/" target="_blank" rel="noopener">一覧を見る</a></div>
+   <div class="sec-hd"><div><h2>お知らせ</h2></div><a class="btn btn-line" href="{OLD}blog/" target="_blank" rel="noopener">一覧を見る</a></div>
    <ul class="news">
     <li><time datetime="2025-05-30">2025.05.30</time><a href="{OLD}information/%e3%80%8c%e6%9d%b1%e4%ba%ac%e3%83%89%e3%82%af%e3%82%bf%e3%83%bc%e3%82%ba%e3%80%8d%e3%81%ab%e3%81%a6%e3%82%a4%e3%83%b3%e3%82%bf%e3%83%93%e3%83%a5%e3%83%bc%e8%a8%98%e4%ba%8b%e3%82%92%e6%8e%b2%e8%bc%89/" target="_blank" rel="noopener">「東京ドクターズ」にてインタビュー記事を掲載していただきました</a></li>
     <li><time datetime="2025-03-30">2025.03.30</time><a href="{OLD}information/4-1%ef%bc%88%e7%81%ab%ef%bc%89%e6%96%b0%e5%ae%bf%e3%81%8b%e3%81%88%e3%81%a7%e6%ad%af%e7%a7%91open%e8%a8%98%e5%bf%b5%e3%81%a7%e8%a6%8b%e5%ad%a6%e4%bc%9a%e3%82%92%e5%ae%9f%e6%96%bd%ef%bc%81%e6%9c%9f/" target="_blank" rel="noopener">4/1（火）新宿かえで歯科OPEN記念で見学会を実施しました</a></li>
@@ -519,7 +519,7 @@ def page():
    </ul>
   </div>
   <div class="rv">
-   <div class="sec-hd"><div><p class="eyebrow">Links</p><h2>関連サイト・お問い合わせ</h2></div></div>
+   <div class="sec-hd"><div><h2>関連サイト・お問い合わせ</h2></div></div>
    <div class="links" style="grid-template-columns:1fr 1fr">
     <a class="lnk" href="https://kaede-dpc.jp/" target="_blank" rel="noopener"><b>歯科コラム</b><span>お口の健康に役立つ情報</span><span class="ext">kaede-dpc.jp ↗</span></a>
     <a class="lnk" href="https://shinjuku-kaede.com/" target="_blank" rel="noopener"><b>形成外科 公式サイト</b><span>形成外科の詳しいご案内</span><span class="ext">shinjuku-kaede.com ↗</span></a>
