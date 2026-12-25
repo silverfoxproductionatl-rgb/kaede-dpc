@@ -21,14 +21,14 @@ RESERVE = (f'<div class="ctas"><a class="btn btn-gold" href="tel:{TEL.replace("-
            f'<a class="btn btn-line" href="{WEB}" target="_blank" rel="noopener">WEB予約（外部サイト）</a></div>')
 
 def card(group, cid, title, en="", sm="", img=None, alt="", cls="", detail="", extra="", more="詳しく見る", price="", thumb=None):
-    a = f' data-card data-group="{group}" id="c-{cid}" data-title="{e(title)}" data-en="{e(en)}"'
+    a = f' data-card data-group="{group}" id="c-{cid}" data-title="{e(title)}" data-en=""'
     if img: a += f' data-img="img/{img}" data-alt="{e(alt or title)}"'
     ph = f'<div class="ph"><img src="img/{img}" alt="{e(alt or title)}" loading="lazy" decoding="async"></div>' if img else ""
     if thumb: ph = f'<div class="ph"><img src="img/{thumb}" alt="" loading="lazy" decoding="async"></div>'
     p = f'<div class="price">{price}</div>' if price else ""
     m = f'<span class="more">{more}</span>' if more and not price else ""
     s = f'<p class="sm">{sm}</p>' if sm else ""
-    en_ = f'<span class="en">{e(en)}</span>' if en else ""
+    en_ = ""  # English labels removed by request
     head = f'<div class="txt">{en_}<h3 class="ttl">{title}</h3></div>' if "r-pick" in cls else f'{en_}<h3 class="ttl">{title}</h3>'
     return (f'<article class="card {cls}"{a}>{ph}<div class="bd">{head}{s}{extra}{p}{m}</div>'
             f'<div class="detail">{detail}</div></article>')
@@ -36,7 +36,7 @@ def card(group, cid, title, en="", sm="", img=None, alt="", cls="", detail="", e
 # ---------------------------------------------------------------- pick up
 PICK = [
  ("tone-up", "歯と肌のトーンアップセット", "Dental × Plastic Surgery", "歯科のホワイトニングと形成外科のルビートーニングを組み合わせたセット。", "33,000円〜", "rose", f"""
-<h3>歯と肌のトーンアップセット</h3><p class="en">Dental × Plastic Surgery</p>
+<h3>歯と肌のトーンアップセット</h3>
 <p>歯の色と肌のトーンは、どちらもお顔全体の印象に関わる要素です。歯科のオフィスホワイトニングと、形成外科のルビートーニングを組み合わせたセットメニューです。</p>
 <p>施術前に、歯科医師が歯の状態を、形成外科医が肌の状態を確認します。むし歯・詰め物・被せ物・知覚過敏の有無、シミや肝斑の可能性、肌質などを確認したうえで適応を判断します。</p>
 <h4>セット内容と料金（税込）</h4>
@@ -45,65 +45,65 @@ PICK = [
 <h4>ご確認ください</h4><ul><li>歯や肌の状態により、当日の施術が難しい場合があります。</li><li>ホワイトニングの白さ、ルビートーニング後の肌の変化には個人差があります。</li><li>むし歯、歯周病、知覚過敏、強い炎症、日焼け直後、肝斑が疑われる場合などは、先に治療や経過観察をご提案することがあります。</li><li>価格や内容は変更となる場合があります。ご予約時または診察時にご確認ください。</li></ul>
 {ext("tone-up-set")}"""),
  ("breath", "口臭徹底対策セット", "Breath Care Program", "エアフローとホームケア指導・ケア用品をまとめた口臭対策。", "11,000円", "", f"""
-<h3>口臭徹底対策セット</h3><p class="en">Breath Care Program</p>
+<h3>口臭徹底対策セット</h3>
 <p>口臭は、歯石、歯垢、舌の汚れ、歯と歯の間の汚れ、歯周病、乾燥、生活習慣など、複数の要因が関係して起こることがあります。歯科医院で行うエアフローと、ご自宅で続けるホームケアを組み合わせたセットです。歯科衛生士が口腔内を確認し、合った清掃方法やケア用品をご案内します。</p>
 <div class="pr"><span>エアフロー＋ホームケアレクチャー＋徹底ホームケア製品セット<br><small>通常 14,300円</small></span><b>11,000円</b></div>
 <p><small>ホームケア製品は、歯ブラシ・歯間ブラシまたはフロス・舌ブラシ・洗口液などを、お口の状態に合わせてご案内します。</small></p>
 <h4>ご確認ください</h4><ul><li>口臭の原因は人によって異なり、すべての口臭がこのセットだけで対応できるわけではありません。</li><li>歯周病、むし歯、膿、被せ物の不適合、口腔乾燥、全身疾患などが関係している場合は、別途検査や治療が必要になることがあります。</li><li>歯石が多い方、歯周病が中等度以上の方には、保険診療での歯周病治療を先にご案内する場合があります。</li></ul>
 {ext("bad-breath-care-set")}"""),
  ("whitening", "時短・高コスパのホワイトニング", "Office Whitening", "光照射機「ブリリカ ビアンコ」を使う短時間型のオフィスホワイトニング。", "22,000円", "", f"""
-<h3>時短・高コスパのホワイトニング</h3><p class="en">Office Whitening</p>
+<h3>時短・高コスパのホワイトニング</h3>
 <p>オフィスホワイトニングの薬剤反応をサポートする光照射機として、東京技研株式会社製「ブリリカ ビアンコ（Brillica bianco）」を採用しています。3種類の波長のLEDを搭載し、短時間での照射を想定した機器です。</p>
 <p>歯の状態や修復物の有無によって適応が異なるため、事前に歯科医師が口腔内を確認します。</p>
 <h4>このような方に</h4><ul><li>できるだけ短時間で歯の色を整えたい</li><li>自宅ではなく医院で施術を受けたい</li><li>加齢、飲食物、喫煙習慣などによる黄ばみが気になる</li><li>むし歯や知覚過敏も含めて相談してから決めたい</li></ul>
 <div class="pr"><span>オフィスホワイトニング（税込）</span><b>22,000円</b></div>
 {ext("short-time-whitening")}"""),
  ("jewelry", "ティースジュエリー", "Teeth Jewelry", "歯を削らずに小さな輝きを装着する、口元のおしゃれ。", "", "", f"""
-<h3>ティースジュエリー</h3><p class="en">Teeth Jewelry</p>
+<h3>ティースジュエリー</h3>
 <p>歯の表面にクリスタルジュエリーを装着し、口元のアクセントとして楽しむ施術です。歯を削る処置ではなく、専用の接着材を用いて歯の表面に装着します。歯面の状態を確認したうえで、位置やデザインを相談しながら進めます。</p>
 <h4>このような方に</h4><ul><li>笑ったときにさりげなく見えるアクセントを楽しみたい</li><li>撮影、ライブ、パーティーなど特別な予定に合わせたい</li><li>ネイル感覚で口元のおしゃれを取り入れたい</li><li>歯科医院で安全面を確認したうえで装着したい</li></ul>
 <p>装着する歯や周囲の歯ぐきに問題がある場合は、先に治療をご提案する場合があります。</p>
 {ext("teeth-jewelry")}"""),
  ("nerve", "神経をとらない治療", "Vital Pulp Therapy", "深いむし歯でも、MTAセメントで神経を残せる可能性を検討します。", "", "", f"""
-<h3>神経をとらない治療</h3><p class="en">Vital Pulp Therapy</p>
+<h3>神経をとらない治療</h3>
 <p>むし歯が深く神経に近づいている場合でも、症状や感染の状態によっては神経を残すことを目指せる場合があります。歯の状態を精査したうえで、MTAセメントを用いた歯髄保存治療をご提案できるかを検討します。</p>
 <p>神経を取った歯は内部の血流が失われるため、長期的にはもろくなり、破折のリスクが高まることがあります。</p>
 <h4>確認すること</h4><ul><li>自発痛の有無</li><li>むし歯の深さ</li><li>神経の反応</li><li>感染の広がり</li><li>歯の破折の有無</li></ul>
 <h4>このような方はご相談ください</h4><ul><li>むし歯が深く、神経に近いと言われた</li><li>できるだけ神経を残したい</li><li>治療後の歯の寿命が気になる</li><li>他院で神経を取る必要があると言われた</li></ul>
 {ext("nerve-preservation-treatment")}"""),
  ("keep-tooth", "歯を抜かない治療", "Tooth Preservation", "他院で抜歯と言われた歯も、残せる可能性を検討します。", "", "", f"""
-<h3>歯を抜かない治療</h3><p class="en">Tooth Preservation</p>
+<h3>歯を抜かない治療</h3>
 <p>歯が折れた、大きなむし歯で歯がほとんど残っていない、歯周病が進んでいる、根の病気があるなどの場合、抜歯と診断されることがあります。状態によっては、すぐに抜歯を選ぶのではなく、歯を残す治療を検討できる場合があります。</p>
 <p>レントゲン・CT検査、歯周病検査、噛み合わせの確認などを行い、抜歯を避けられる可能性があるかを丁寧に診断します。一方で、本当に保存が難しい歯では、抜歯が適切な選択となることもあります。</p>
 <h4>抜歯と診断されやすい主な原因</h4><ul><li>歯が折れてしまった</li><li>大きなむし歯で歯が残っていない</li><li>歯周病が進行している</li><li>歯の根の病気がある</li></ul>
 {ext("tooth-preservation-treatment")}"""),
  ("full-mouth", "ボロボロの歯の治療", "Full Mouth Dental Care", "歯医者が怖い方、長く通えなかった方も、責めずに状態を確認します。", "", "", f"""
-<h3>ボロボロの歯の治療</h3><p class="en">Full Mouth Dental Care</p>
+<h3>ボロボロの歯の治療</h3>
 <p>むし歯が多い、歯が欠けている、歯ぐきが腫れている、噛める歯が少ないなど、お口全体のお悩みを抱えている方は少なくありません。過去の治療経験への不安、痛みへの恐怖、費用や通院回数への心配にも配慮しながら、できるところから治療計画を立てていきます。</p>
 <p>まずはお口の状態を確認し、どの歯を残せる可能性があるか、どの歯の治療を急ぐべきか、どの順番で進めると負担が少ないかを整理します。ご希望や通院しやすさも踏まえて計画を立てます。</p>
 <h4>このようなお悩みはありませんか</h4><ul><li>歯医者が怖くて通えなかった</li><li>口の中を見られるのが恥ずかしい</li><li>治療時の痛みが不安</li><li>忙しくて通院回数を減らしたい</li></ul>
 {ext("badly-damaged-teeth-treatment")}"""),
  ("sedation", "静脈内鎮静下での歯科治療", "Intravenous Sedation", "うとうとしたリラックス状態で治療を受けられる方法です。", "77,000円", "", f"""
-<h3>静脈内鎮静下での歯科治療</h3><p class="en">Intravenous Sedation</p>
+<h3>静脈内鎮静下での歯科治療</h3>
 <p>点滴から鎮静薬を投与し、うとうとしたリラックス状態で歯科治療を受けていただく方法です。全身麻酔とは異なり、基本的には自分で呼吸を保ちながら治療を行います。静脈内鎮静を行えるドクターが常勤しています。</p>
 <p>痛みを完全になくす方法ではないため、必要に応じて局所麻酔を併用します。効果の感じ方には個人差があり、全身状態によっては適応できない場合もあります。</p>
 <h4>このような方はご相談ください</h4><ul><li>歯科治療そのものに強い恐怖心がある</li><li>親知らず抜歯、インプラント手術などの外科処置が不安</li><li>口を開けている時間が長い治療がつらい</li><li>嘔吐反射が強い</li></ul>
 <div class="pr"><span>静脈内鎮静（税込）</span><b>77,000円</b></div>
 {ext("intravenous-sedation-2")}"""),
  ("wisdom", "腫れに配慮した親知らず抜歯", "Wisdom Tooth Extraction", "CT診断と低侵襲な処置で、抜歯の負担を抑えることを目指します。", "", "", f"""
-<h3>腫れに配慮した親知らず抜歯</h3><p class="en">Wisdom Tooth Extraction</p>
+<h3>腫れに配慮した親知らず抜歯</h3>
 <p>親知らずの抜歯では、歯の向き、骨に埋まっている量、神経との距離、炎症の有無などで腫れや痛みの出方が大きく変わります。術後の腫れや痛みを完全になくすことはできませんが、術前CTによる診断、ピエゾサージェリー、必要に応じた点滴管理、PRFなどを症例に応じて検討し、できるだけ身体への負担を抑えた抜歯を目指します。</p>
 <h4>このような親知らずはご相談ください</h4><ul><li>横向きに埋まっている</li><li>腫れや痛みを繰り返す</li><li>抜歯後の腫れが心配</li><li>神経に近いと言われた</li></ul>
 {ext("wisdom-tooth-extraction")}"""),
  ("musician", "演奏家の方への口腔ケアプラン", "Oral Care for Musicians", "完全個室で実際に音を出しながら、演奏への影響に配慮します。", "", "", f"""
-<h3>演奏家の方への口腔ケアプラン</h3><p class="en">Oral Care for Musicians</p>
+<h3>演奏家の方への口腔ケアプラン</h3>
 <p>演奏家にとって、歯や顎、唇、舌、口腔内の状態は、演奏のしやすさや音色のコントロールに関わる重要な要素です。アマチュアの方からプロ奏者の方まで、歯科と医科の視点から幅広くサポートします。</p>
 <p>診療室は完全個室です。必要に応じてマウスピースや楽器をお持ちいただき、実際に音を出しながら、歯や被せ物の形、唇への当たり方、息の通り方などを確認できます。</p>
 <h4>このようなお悩みはありませんか</h4><ul><li>高音が出しづらい／長く吹くと口が疲れる</li><li>マウスピースが合わない</li><li>演奏中に歯や顎が痛くなる、唇に歯が当たって痛い</li><li>口内炎を繰り返している／口が開けづらい</li><li>治療後に音が変わらないか不安</li></ul>
 <p>保険治療と保険外治療を合わせた施術プランをご提案します。</p>
 {ext("musician-dental-care")}"""),
  ("ruby", "ルビートーニング", "Plastic Surgery", "低出力のルビーレーザーで、くすみ・色むら・肌のトーンを整えます。", "", "rose", f"""
-<h3>ルビートーニング</h3><p class="en">Plastic Surgery</p>
+<h3>ルビートーニング</h3>
 <p>Qスイッチルビーレーザーを低出力で照射し、シミ・肝斑・くすみ・毛穴・肌質などのお悩みに対して、肌全体のトーンを整えることを目指す治療です。強い出力でシミを一度に取る治療とは異なり、肌への刺激に配慮しながら複数回に分けて色調を整えます。</p>
 <p>形成外科の診察で肌の状態を確認し、しみの種類、肝斑の有無、炎症後色素沈着、肌質、生活習慣などを総合的に判断して、照射方法や治療間隔をご提案します。使用機器は Q-SWルビー IB103 です。</p>
 <h4>このようなお悩みに</h4><ul><li>顔全体のくすみ、シミや色むら</li><li>肝斑の可能性があり、強いレーザーに不安がある</li><li>毛穴の開きや肌のざらつき</li><li>ダウンタイムの少ない治療を検討している</li></ul>
@@ -130,7 +130,7 @@ FEAT = [
 ]
 def feat_cards():
     return "".join(card("feature", c, t, en, img=img, more="", cls="r-feature over" + (" rose" if c == "plastic" else ""),
-                        detail=f"<h3>{t}</h3><p class='en'>{en}</p>{d}") for c, t, en, img, sm, d in FEAT)
+                        detail=f"<h3>{t}</h3>{d}") for c, t, en, img, sm, d in FEAT)
 
 # ---------------------------------------------------------------- treatments
 DENTAL = [
@@ -202,7 +202,7 @@ def doc_cards():
     for cid, n, en, role, img, univ, spec, hist, quals, msg, hobby in DOCS:
         h = "".join(f"<dt>{d}</dt><dd>{t}</dd>" if d else f"<dt>・</dt><dd>{t}</dd>" for d, t in hist)
         q = "".join(f"<li>{x}</li>" for x in quals)
-        det = (f"<h3>{n}</h3><p class='en'>{en}　{role}</p>"
+        det = (f"<h3>{n}</h3><p style='color:var(--ink-2);font-size:13px'>{role}</p>"
                f"<h4>メッセージ</h4><p>{msg}</p>"
                f"<h4>専門</h4><p>{spec}</p><h4>出身大学</h4><p>{univ}</p>"
                f"<h4>経歴</h4><dl class='hist'>{h}</dl><h4>資格・所属学会</h4><ul>{q}</ul>"
@@ -231,7 +231,7 @@ ROOMS = [("受付・待合スペース","明るく清潔感のある空間で、
 EQUIP = ["マイクロスコープ（歯科用顕微鏡）","エルビウム・ヤグレーザー（Adverl SH）","炭酸ガスレーザー（CO2レーザー）","Q-SWルビーレーザー（形成外科で使用）","iTero（口腔内スキャナー）","歯科用多目的超音波治療器","口腔外バキューム","乾燥・UV殺菌保管庫","高圧蒸気滅菌器（オートクレーブ）","小型滅菌器","歯科用ハンドピースメンテナンス装置","口腔内カメラ20K","X線診断装置（CT・パノラマ・セファロ）","ポータブル歯科用X線装置","インプランター Neo Plus2","超音波ボーンサージェリーシステム（VarioSurg® 3）"]
 def gal_cards():
     return "".join(card("gallery", "g" + str(i), t, img=img, alt=t, cls="r-wide over",
-                        detail=f"<h3>{t}</h3><p class='en'>{en}</p><p>{d}</p>", more="")
+                        detail=f"<h3>{t}</h3><p>{d}</p>", more="")
                    for i, (img, t, en, d) in enumerate(GAL))
 
 # ---------------------------------------------------------------- price
@@ -342,7 +342,6 @@ def page():
  <div class="cv-mid">
   <img class="cv-logo" src="img/logo.png" alt="" width="366" height="60">
   <svg class="cv-smile" viewBox="0 0 200 40" fill="none"><path d="M8 8 Q100 52 192 8"/></svg>
-  <p class="cv-sub">Shinjuku Kaede Dental &amp; Plastic Surgery</p>
  </div>
  <button class="cv-skip" type="button" tabindex="-1">SKIP</button>
 </div>
@@ -371,8 +370,7 @@ def page():
    <img src="img/fac-3.webp" alt="完全個室の診療室" loading="lazy">
   </div>
   <div class="kv-in wrap">
-   <p class="eyebrow">Shinjuku Kaede Dental &amp; Plastic Surgery</p>
-   <h1><span class="ln">歯科治療で患者様の人生を</span><br><span class="ln">彩り豊かに変えたい</span><small>新宿西口駅 徒歩3分｜歯科・形成外科</small></h1>
+      <h1><span class="ln">歯科治療で患者様の人生を</span><br><span class="ln">彩り豊かに変えたい</span><small>新宿西口駅 徒歩3分｜歯科・形成外科</small></h1>
    <div class="hero-cta">
     <a class="btn btn-gold" href="{WEB}" target="_blank" rel="noopener">{I['cal']}WEBで予約する</a>
     <a class="btn btn-glass" href="tel:{TEL.replace('-','')}">{I['tel']}電話 {TEL}</a>
