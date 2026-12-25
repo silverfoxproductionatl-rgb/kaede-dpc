@@ -186,6 +186,7 @@ DOCS = [
   ["歯学博士","日本矯正歯科学会","東京矯正歯科学会","日本デジタル矯正歯科学会"],
   "歯並びをきれいにするという審美的な面はもちろんのこと、よく噛めるという機能的な改善を目的に、矯正治療を通して患者様の生活のQOLを向上し、心も体もより良くなるような治療、素敵な笑顔をお届けできればと思っております。<br>みなさんのご希望お悩みに寄り添いながら最適な治療をご提案したいので、些細なことでもなんでもご相談ください！！",
   "趣味：旅行"),
+ ("ito", "伊藤 先生", "", "ドクター", "shoot/dr-ito.webp", "", "", [], [], "", ""),
  ("okazaki", "岡﨑 勝至", "OKAZAKI KATSUSHI", "歯科医師・技術顧問", "dr-okazaki.webp", "愛知学院大学歯学部", "歯内療法",
   [("1987年","愛知学院大学歯学部 卒業"),("2002年","愛知医科大学にて医学博士号取得"),("2002〜2012年","米国ミネソタ大学 Development and Surgical Sciences 科にて研究"),("2012年","米国ニューヨーク大学歯学部 歯内療法科大学院 修了"),("2015年","Distinguished Educators Award 受賞（ニューヨーク大学歯学部）"),("2018年","Research Award 受賞（ニューヨーク大学歯学部）"),("2019年","Dean’s Honors Day, A CELEBRATION OF EXCELLENCE 表彰（ニューヨーク大学歯学部）"),("現在","米国ニューヨーク大学歯学部歯内療法科 常勤准教授／レジデントコース主任、ニューヨーク大学医学部ランゴン医療センター 歯科診療室 歯内療法専門医")],
   ["歯学博士（愛知医科大学）","米国歯内療法専門医","米国ニューヨーク大学歯学部 常勤教官"],
@@ -202,6 +203,10 @@ def doc_cards():
     for cid, n, en, role, img, univ, spec, hist, quals, msg, hobby in DOCS:
         h = "".join(f"<dt>{d}</dt><dd>{t}</dd>" if d else f"<dt>・</dt><dd>{t}</dd>" for d, t in hist)
         q = "".join(f"<li>{x}</li>" for x in quals)
+        if not hist:
+            det = f"<h3>{n}</h3><p style='color:var(--ink-2);font-size:13px'>{role}</p><p>プロフィールは準備中です。</p>"
+            out.append(card("doctor", "doctor-" + cid, n, en, sm=role, img=img, alt=n, cls="r-doc", detail=det, more=""))
+            continue
         det = (f"<h3>{n}</h3><p style='color:var(--ink-2);font-size:13px'>{role}</p>"
                f"<h4>メッセージ</h4><p>{msg}</p>"
                f"<h4>専門</h4><p>{spec}</p><h4>出身大学</h4><p>{univ}</p>"
@@ -451,7 +456,7 @@ def page():
 <section class="sec" id="doctor">
  <div class="wrap">
   <div class="sec-hd rv"><div><h2>ドクター紹介</h2></div></div>
-  <div class="grid g6 rv" data-size data-mw="760px" data-mh="min(640px,100%)" data-layout="side">{doc_cards()}</div>
+  <div class="grid g4 rv" data-size data-mw="760px" data-mh="min(640px,100%)" data-layout="side">{doc_cards()}</div>
  </div>
 </section>
 
