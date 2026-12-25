@@ -110,7 +110,7 @@ PICK = [
 {ext("ruby-toning")}"""),
 ]
 
-THUMB = {"tone-up":"hours-plastic.webp","breath":"menu-airflow.webp","whitening":"menu-whitening.webp","jewelry":"menu-jewelry.webp","nerve":"menu-tooth.webp","keep-tooth":"fac-2.webp","full-mouth":"treatment-1.webp","sedation":"room-b.webp","wisdom":"fac-1.webp","musician":"menu-musician.webp","ruby":"feature-plastic.webp"}
+THUMB = {"tone-up":"shoot/whitening-light.webp","breath":"shoot/airflow.webp","whitening":"shoot/whitening.webp","jewelry":"menu-jewelry.webp","nerve":"menu-tooth.webp","keep-tooth":"fac-2.webp","full-mouth":"shoot/care.webp","sedation":"room-b.webp","wisdom":"fac-1.webp","musician":"menu-musician.webp","ruby":"feature-plastic.webp"}
 def pick_cards():
     out = []
     for cid, t, en, sm, price, cls, det in PICK:
@@ -166,7 +166,7 @@ def cat_cards(data, group, rose=False):
 
 # ---------------------------------------------------------------- doctors
 DOCS = [
- ("abe", "阿部 敏高", "ABE TOSHITAKA", "歯科医師・院長", "dr-abe.webp", "東京歯科大学", "歯科インプラント、音楽歯科、口腔外科、高齢者歯科",
+ ("abe", "阿部 敏高", "ABE TOSHITAKA", "歯科医師・院長", "shoot/dr-abe-portrait.webp", "東京歯科大学", "歯科インプラント、音楽歯科、口腔外科、高齢者歯科",
   [("2002年4月","東京女子医科大学医学部歯科口腔外科学教室 入局（救急救命科・麻酔科・放射線科腫瘍部にて計12ヶ月研修）"),("2006年10月","東京女子医科大学 助教（〜2007年3月）"),("2007年4月","医療法人社団翠聖会 新宿西口歯科医院 副院長／山本歯科医院 副院長"),("2009年10月","新宿御苑前歯科 院長"),("2011年3月","医療法人社団優響会 理事長"),("2014年5月","あべ歯科医院 院長"),("2017年2月","医療法人社団優響会 理事"),("2017年5月","医療法人社団かえで会 理事長"),("2020年12月","㈱スマートチェックアウト 顧問"),("2024年12月","新宿駅前サイナス歯科・矯正歯科 退職"),("2025年4月","新宿かえで歯科・形成外科 院長")],
   ["公益社団法人日本口腔インプラント学会 専門医 専修医","公益社団法人日本口腔外科学会 所属","一般社団法人インプラント再建歯学研究会 理事"],
   "私は患者様の生活を第一に考えた診察をしたいと思っています。まずはお仕事や生活習慣についてお聞かせください。患者様に寄り添える治療プランを何回でも提案させていただきます。<br>例えば管楽器を演奏される患者様であれば、マウスピースやリードと歯の当たり方に、弦楽器では咬み合わせについて配慮し、治療前と音色が変わらないよう最善の努力をいたします。当院は完全個室ですので、楽器を演奏しながら調整することができます。歯科医師が達成感を感じるよりも、患者様にご満足いただけることが大切だと考えていますので、どうか遠慮なさらず思ったことをおっしゃってください。",
@@ -213,14 +213,14 @@ def doc_cards():
 
 # ---------------------------------------------------------------- facilities
 GAL = [
- ("reception.webp", "受付・待合", "Reception", "明るく清潔感のある受付です。スリッパに履き替えず、土足のままお入りいただけます。"),
+ ("shoot/reception-dr.webp", "受付・待合", "Reception", "明るく清潔感のある受付です。スリッパに履き替えず、土足のままお入りいただけます。"),
  ("room-a.webp", "完全個室の診療室", "Private Room", "診療室はすべて完全個室。診療時は原則として扉を閉めるため、会話が外に漏れません。"),
- ("fac-2.webp", "モニタでのご説明", "Explanation", "すべてのユニット正面に大画面モニタを設置し、レントゲン写真などをお見せしながらご説明します。"),
- ("fac-1.webp", "マイクロスコープ", "Microscope", "最大20倍まで拡大できる歯科用顕微鏡。肉眼より精度の高い根管治療や口腔外科手術が可能になります。"),
- ("corridor.webp", "個室が並ぶ院内", "Clinic", "個室の診療室が並ぶ院内です。"),
- ("room-b.webp", "診療室", "Treatment Room", "治療に必要な機器をそろえた診療室です。"),
- ("fac-4.webp", "診療の様子", "Treatment", "お口の状態を確認しながら、丁寧に診療を進めます。"),
- ("director-desk.webp", "院長 阿部 敏高", "Director", "お仕事や生活習慣を伺い、生活に合わせた治療プランを提案します。"),
+ ("shoot/explain.webp", "モニタでのご説明", "Explanation", "すべてのユニット正面に大画面モニタを設置し、レントゲン写真などをお見せしながらご説明します。"),
+ ("shoot/microscope.webp", "マイクロスコープ", "Microscope", "最大20倍まで拡大できる歯科用顕微鏡を備えています。肉眼より精度の高い根管治療や口腔外科手術が可能になります。"),
+ ("shoot/xray.webp", "レントゲン・CT", "X-ray & CT", "パノラマ、デンタル、セファロ、歯科用CTの撮影が可能です。従来より短時間・低線量での撮影ができる装置を採用しています。"),
+ ("shoot/intraoral-camera.webp", "お口の写真撮影", "Photography", "お口の中を撮影し、歯や歯ぐきの状態を画像で確認しながらご説明します。"),
+ ("shoot/cleaning.webp", "クリーニング", "Cleaning", "歯石や汚れを取り除き、むし歯や歯周病の予防につなげます。"),
+ ("shoot/whitening-light.webp", "ホワイトニング", "Whitening", "光照射機「ブリリカ ビアンコ」を使った、短時間型のオフィスホワイトニングです。"),
 ]
 ROOMS = [("受付・待合スペース","明るく清潔感のある空間で、診療時間までリラックスしてお待ちいただけます。土足のままでお入りいただけます。"),
  ("診療スペース","すべて完全個室。すべてのユニット正面に大画面モニタを設置し、資料をお見せしながら説明します。"),
@@ -300,9 +300,9 @@ def hours_table(rose=False):
 
 NAV = [("#menu","診療案内"),("#first","初めての方"),("#doctor","ドクター"),("#clinic","院内紹介"),("#price","料金"),("#faq","よくある質問"),("#access","アクセス")]
 
-JSONLD = """{"@context":"https://schema.org","@type":"Dentist","name":"新宿かえで歯科・形成外科","alternateName":"Shinjuku Kaede Dental & Plasticsurgery Clinic","url":"https://kaede-dpc.com/","telephone":"+81-3-6908-6485","image":"https://silverfoxproductionatl-rgb.github.io/kaede-dpc/img/room-a.webp","address":{"@type":"PostalAddress","postalCode":"160-0023","addressRegion":"東京都","addressLocality":"新宿区","streetAddress":"西新宿7-10-19 西新宿ビル401号","addressCountry":"JP"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Thursday","Friday","Saturday"],"opens":"09:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday"],"opens":"10:00","closes":"20:30"}],"medicalSpecialty":["Dentistry","PlasticSurgery"]}"""
+JSONLD = """{"@context":"https://schema.org","@type":"Dentist","name":"新宿かえで歯科・形成外科","alternateName":"Shinjuku Kaede Dental & Plasticsurgery Clinic","url":"https://kaede-dpc.com/","telephone":"+81-3-6908-6485","image":"https://silverfoxproductionatl-rgb.github.io/kaede-dpc/img/shoot/hero-explain.webp","address":{"@type":"PostalAddress","postalCode":"160-0023","addressRegion":"東京都","addressLocality":"新宿区","streetAddress":"西新宿7-10-19 西新宿ビル401号","addressCountry":"JP"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Thursday","Friday","Saturday"],"opens":"09:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday"],"opens":"10:00","closes":"20:30"}],"medicalSpecialty":["Dentistry","PlasticSurgery"]}"""
 
-STRIP_IMGS=["room-a.webp","fac-3.webp","corridor.webp","treatment-2.webp","fac-5.webp","director-desk.webp","reception.webp","fac-1.webp","room-b.webp","feature-sedation.webp"]
+STRIP_IMGS=["shoot/team-assist.webp","shoot/dh-room.webp","shoot/whitening-light.webp","shoot/team-fun.webp","shoot/microscope.webp","shoot/cleaning.webp","shoot/team-dh.webp","shoot/xray.webp","shoot/intraoral-camera.webp","shoot/room-staff.webp","shoot/team-dr.webp","shoot/care.webp"]
 STRIP="".join(f'<img src="img/{x}" alt="" loading="lazy">' for x in STRIP_IMGS)
 def page():
     nav = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV)
@@ -325,13 +325,13 @@ def page():
 <meta property="og:type" content="website">
 <meta property="og:title" content="新宿かえで歯科・形成外科">
 <meta property="og:description" content="新宿西口駅から徒歩3分。完全個室・各分野専門医・形成外科併設の歯科医院です。">
-<meta property="og:image" content="https://silverfoxproductionatl-rgb.github.io/kaede-dpc/img/room-a.webp">
+<meta property="og:image" content="https://silverfoxproductionatl-rgb.github.io/kaede-dpc/img/shoot/hero-explain.webp">
 <meta property="og:locale" content="ja_JP">
 <meta name="theme-color" content="#fffdfa">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho+B1:wght@500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/fac-3.webp">
+<link rel="preload" as="image" href="img/shoot/hero-explain.webp">
 <link rel="stylesheet" href="assets/style.css?v={V}">
 <script>try{{if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-cover");else document.documentElement.classList.add("covering")}}catch(e){{document.documentElement.classList.add("no-cover")}}</script>
 <script type="application/ld+json">{JSONLD}</script>
@@ -365,10 +365,10 @@ def page():
 <section class="hero">
  <div class="kv">
   <div class="kv-slides">
-   <img class="on" src="img/fac-3.webp" alt="完全個室の診療室" fetchpriority="high">
-   <img src="img/reception.webp" alt="明るい受付・待合" loading="lazy">
-   <img src="img/room-a.webp" alt="診療室" loading="lazy">
-   <img src="img/fac-4.webp" alt="診療の様子" loading="lazy" style="object-position:30% 30%">
+   <img class="on" src="img/shoot/hero-explain.webp" alt="モニタで画像を見せながら説明する院長" fetchpriority="high" style="object-position:60% 40%">
+   <img src="img/shoot/hero-room.webp" alt="明るい診療室とスタッフ" loading="lazy" style="object-position:70% 50%">
+   <img src="img/shoot/hero-whitening.webp" alt="ホワイトニングの施術" loading="lazy" style="object-position:65% 50%">
+   <img src="img/fac-3.webp" alt="完全個室の診療室" loading="lazy">
   </div>
   <div class="kv-in wrap">
    <p class="eyebrow">Shinjuku Kaede Dental &amp; Plastic Surgery</p>
@@ -419,6 +419,11 @@ def page():
 <section class="sec alt" id="first">
  <div class="wrap">
   <div class="sec-hd rv"><div><p class="eyebrow">First visit</p><h2>初めて受診される方へ</h2><p class="desc">急な痛みや腫れは、まずお電話でご相談ください。</p></div></div>
+  <div class="steps-ph rv">
+   <figure><img src="img/shoot/guide.webp" alt="受付でのご案内" loading="lazy"><figcaption>受付・問診</figcaption></figure>
+   <figure><img src="img/shoot/explain.webp" alt="画像を見ながらのご説明" loading="lazy"><figcaption>診察・ご説明</figcaption></figure>
+   <figure><img src="img/shoot/treat.webp" alt="治療の様子" loading="lazy"><figcaption>治療</figcaption></figure>
+  </div>
   <ol class="flow rv">
    <li><b>受付</b></li>
    <li><b>問診票</b></li>
@@ -437,6 +442,19 @@ def page():
  <div class="wrap">
   <div class="sec-hd rv"><div><p class="eyebrow">Doctor</p><h2>ドクター紹介</h2></div></div>
   <div class="grid g6 rv" data-size data-mw="760px" data-mh="min(640px,100%)" data-layout="side">{doc_cards()}</div>
+ </div>
+</section>
+
+<section class="sec team-sec" id="team">
+ <div class="wrap">
+  <div class="sec-hd rv"><div><p class="eyebrow">Team</p><h2>スタッフ</h2></div></div>
+  <div class="team rv">
+   <figure class="t-main"><img style="object-position:50% 75%" src="img/shoot/team.webp" alt="新宿かえで歯科・形成外科のスタッフ一同" loading="lazy"></figure>
+   <figure><img src="img/shoot/team-dr.webp" alt="院長とスタッフ" loading="lazy"></figure>
+   <figure><img src="img/shoot/team-assist.webp" alt="スタッフ" loading="lazy"></figure>
+   <figure><img src="img/shoot/team-dh.webp" alt="スタッフ" loading="lazy"></figure>
+   <figure><img src="img/shoot/team-fun.webp" alt="スタッフ" loading="lazy"></figure>
+  </div>
  </div>
 </section>
 
