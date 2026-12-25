@@ -435,7 +435,17 @@ html.covering .kv-in>*{opacity:0;transform:translateY(16px)}
   .card.over .bd{padding:32px 10px 10px}
   .card.over .en{font-size:9px}
   .card .sm{font-size:12px}
-  .flow{grid-template-columns:1fr 1fr}
+  /* first visit: tidy on phones — one box each, compact rows */
+  .flow{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:6px 14px;counter-reset:s}
+  .flow li{display:flex;align-items:center;gap:12px;background:none;border:0;border-radius:0;padding:7px 0;text-align:left;font-size:14px;position:relative}
+  .flow li+li{border-top:1px solid var(--line)}
+  .flow li::before{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold-l);color:var(--gold-d);display:grid;place-items:center;font-size:12px;letter-spacing:0}
+  .flow li b{margin:0;font-size:14.5px}
+  #first .sub-hd{font-size:15.5px;margin:26px 0 10px}
+  .bring{display:grid;grid-template-columns:1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:4px 12px}
+  .bring li{border:0;border-radius:0;background:none;padding:9px 2px;font-size:13.5px;line-height:1.45;display:flex;gap:6px;align-items:flex-start}
+  .bring li::before{margin:0;flex:none}
+  .bring li+li{border-top:1px solid var(--line)}
   .band .tel{font-size:24px}
   .ft nav{grid-template-columns:1fr 1fr}
   .credit{margin-left:0;text-align:left}
