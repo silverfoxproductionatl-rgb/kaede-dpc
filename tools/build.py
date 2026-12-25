@@ -304,6 +304,19 @@ JSONLD = """{"@context":"https://schema.org","@type":"Dentist","name":"新宿か
 
 STRIP_IMGS=["shoot/team-assist.webp","shoot/dh-room.webp","shoot/whitening-light.webp","shoot/team-fun.webp","shoot/microscope.webp","shoot/cleaning.webp","shoot/team-dh.webp","shoot/xray.webp","shoot/intraoral-camera.webp","shoot/room-staff.webp","shoot/team-dr.webp","shoot/care.webp"]
 STRIP="".join(f'<img src="img/{x}" alt="" loading="lazy">' for x in STRIP_IMGS)
+TEAM=[("t1","スタッフ一同","shoot/team.webp","t-main","50% 75%"),("t2","院長とスタッフ","shoot/team-dr.webp","",""),("t3","スタッフ","shoot/team-assist.webp","",""),("t4","スタッフ","shoot/team-dh.webp","",""),("t5","スタッフ","shoot/team-fun.webp","","")]
+def team_cards():
+    out=[]
+    for cid,t,img,cls,pos in TEAM:
+        c=card("team",cid,t,img=img,alt="新宿かえで歯科・形成外科の"+t,cls="over "+cls,detail=f"<h3>{t}</h3><p>新宿かえで歯科・形成外科のスタッフです。お気軽にお声がけください。</p>",more="")
+        if pos: c=c.replace('decoding="async">',f'decoding="async" style="object-position:{pos}">',1)
+        out.append(c)
+    return "".join(out)
+STEPS=[("s1","受付・問診","shoot/guide.webp","ご予約時間の少し前にご来院ください。保険証またはマイナンバーカード、医療証、紹介状などを確認し、現在の症状、既往歴、服薬状況、治療への不安などを問診票にご記入いただきます。"),
+ ("s2","診察・ご説明","shoot/explain.webp","必要に応じてレントゲン、CT、口腔内写真などの検査を行います。検査結果をもとに、現在の状態、考えられる治療方法、費用、期間、注意点をご説明します。"),
+ ("s3","治療","shoot/treat.webp","痛みや腫れなど急ぎの症状がある場合は、応急処置を優先します。内容によっては、初診当日に治療を開始できない場合もあります。")]
+def step_cards():
+    return "".join(card("steps",cid,t,img=img,alt=t,cls="over",detail=f"<h3>{t}</h3><p>{d}</p>",more="") for cid,t,img,d in STEPS)
 def page():
     nav = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV)
     spnav = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV) + f'<li><a href="tel:{TEL.replace("-","")}">電話で予約</a></li><li><a href="{WEB}" target="_blank" rel="noopener">WEB予約</a></li>'
@@ -313,6 +326,7 @@ def page():
     rooms = "".join(f"<h4>{t}</h4><p>{d}</p>" for t, d in ROOMS)
     equip = "<ul>" + "".join(f"<li>{x}</li>" for x in EQUIP) + "</ul>"
     ftnav = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV) + f'<a href="{OLD}recruit/" target="_blank" rel="noopener">スタッフ募集</a><a href="{OLD}contact/" target="_blank" rel="noopener">お問い合わせ</a>'
+    TEAM_CARDS=team_cards(); STEP_CARDS=step_cards()
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -417,10 +431,8 @@ def page():
 <section class="sec alt" id="first">
  <div class="wrap">
   <div class="sec-hd rv"><div><h2>初めて受診される方へ</h2><p class="desc">急な痛みや腫れは、まずお電話でご相談ください。</p></div></div>
-  <div class="steps-ph rv">
-   <figure><img src="img/shoot/guide.webp" alt="受付でのご案内" loading="lazy"><figcaption>受付・問診</figcaption></figure>
-   <figure><img src="img/shoot/explain.webp" alt="画像を見ながらのご説明" loading="lazy"><figcaption>診察・ご説明</figcaption></figure>
-   <figure><img src="img/shoot/treat.webp" alt="治療の様子" loading="lazy"><figcaption>治療</figcaption></figure>
+  <div class="steps-ph rv" data-size data-mw="820px" data-mh="min(720px,100%)" data-ma="3/2" data-layout="photo">
+   {STEP_CARDS}
   </div>
   <ol class="flow rv">
    <li><b>受付</b></li>
@@ -446,12 +458,8 @@ def page():
 <section class="sec team-sec" id="team">
  <div class="wrap">
   <div class="sec-hd rv"><div><h2>スタッフ</h2></div></div>
-  <div class="team rv">
-   <figure class="t-main"><img style="object-position:50% 75%" src="img/shoot/team.webp" alt="新宿かえで歯科・形成外科のスタッフ一同" loading="lazy"></figure>
-   <figure><img src="img/shoot/team-dr.webp" alt="院長とスタッフ" loading="lazy"></figure>
-   <figure><img src="img/shoot/team-assist.webp" alt="スタッフ" loading="lazy"></figure>
-   <figure><img src="img/shoot/team-dh.webp" alt="スタッフ" loading="lazy"></figure>
-   <figure><img src="img/shoot/team-fun.webp" alt="スタッフ" loading="lazy"></figure>
+  <div class="team rv" data-size data-mw="900px" data-mh="min(700px,100%)" data-ma="3/2" data-layout="photo">
+   {TEAM_CARDS}
   </div>
  </div>
 </section>

@@ -121,7 +121,7 @@
   function makePanel(c, role) {
     const g = c.closest('[data-size]') || c.parentElement;
     const p = doc.createElement('div');
-    p.className = 'sheet ' + role + (c.classList.contains('rose') ? ' rose' : '') + (g.dataset.layout === 'side' ? ' side' : '');
+    p.className = 'sheet ' + role + (c.classList.contains('rose') ? ' rose' : '') + (g.dataset.layout === 'side' ? ' side' : '') + (g.dataset.layout === 'photo' ? ' photo' : '');
     if (role === 'cur') { p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true'); p.setAttribute('aria-label', c.dataset.title || '詳細'); }
     else { p.setAttribute('aria-hidden', 'true'); p.inert = true; }
     p.innerHTML = panelHTML(c);
@@ -268,8 +268,8 @@
     const dt = Math.max(1, performance.now() - t0), w = step();
     const s = curSheet();
     if (axis === 'x') {
-      const fast = Math.abs(dx) / dt > .45 && Math.abs(dx) > 30;
-      if (Math.abs(dx) > w * .18 || fast) {
+      const fast = Math.abs(dx) / dt > .25 && Math.abs(dx) > 18;
+      if (Math.abs(dx) > w * .14 || fast) {
         const dir = dx < 0 ? 1 : -1; busy = true;
         setX(base - dir * w, !reduce);
         setTimeout(() => { idx = wrapI(idx + dir); render(); busy = false; track.querySelector('.cur .m-close')?.focus({ preventScroll: true }); }, reduce ? 0 : 380);
