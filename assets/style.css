@@ -137,7 +137,7 @@ p{margin:0 0 .9em}
 
 /* fixed ratios per block keep cards uniform */
 .r-doc .ph{aspect-ratio:3/4}
-.r-doc .ph img{object-position:50% 20%}
+.r-doc .ph img{object-position:50% 0}
 .plist{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .r-pick{flex-direction:row;align-items:center;box-shadow:none;height:92px}
 .r-pick:hover{transform:translateY(-2px);box-shadow:var(--shadow-h);border-color:var(--gold)}
